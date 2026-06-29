@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview — AI Interview</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09091a; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; padding: 40px 16px 64px;
+    }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center;
+      width: 100%; max-width: 620px; margin-bottom: 36px; }
+    .logo { font-size: 14px; font-weight: 700; color: #7c65e8; }
+    .progress-label { font-size: 12px; color: #6b6b9a; }
+
+    /* Progress bar */
+    .progress-bar { width: 100%; max-width: 620px; height: 4px;
+      background: #1e1e3e; border-radius: 99px; margin-bottom: 36px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg,#7c65e8,#9d88f5);
+      border-radius: 99px; transition: width 0.4s ease; }
+
+    /* Category badge */
+    .category-badge { font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: #7c65e8; background: rgba(124,101,232,.12);
+      border: 1px solid rgba(124,101,232,.25); border-radius: 999px;
+      padding: 4px 12px; margin-bottom: 20px; display: inline-block; }
+
+    /* Question */
+    .question-card { background: #111128; border: 1px solid #1e1e3e; border-radius: 16px;
+      padding: 32px; width: 100%; max-width: 620px; margin-bottom: 20px; }
+    .q-num { font-size: 12px; color: #5a5a8a; margin-bottom: 10px; }
+    .q-text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: #e8e8f8; }
+
+    /* Answer */
+    .answer-card { background: #111128; border: 1px solid #1e1e3e; border-radius: 16px;
+      padding: 32px; width: 100%; max-width: 620px; margin-bottom: 20px; }
+    .answer-label { font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: #5a5a8a; margin-bottom: 12px; }
+    textarea {
+      width: 100%; min-height: 160px; background: #0d0d22;
+      border: 1px solid #2a2a50; border-radius: 10px; padding: 14px;
+      color: #e0e0f8; font-size: 14px; font-family: inherit; line-height: 1.6;
+      resize: vertical; transition: border-color .2s; }
+    textarea:focus { outline: none; border-color: #7c65e8; }
+    textarea::placeholder { color: #3a3a60; }
+
+    .char-count { font-size: 11px; color: #3a3a60; text-align: right; margin-top: 6px; }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 12px; width: 100%; max-width: 620px; }
+    .btn {
+      flex: 1; padding: 14px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: opacity .15s, transform .1s; display: flex;
+      align-items: center; justify-content: center; gap: 8px; }
+    .btn-primary { background: linear-gradient(135deg,#7c65e8,#5b47c5); color: #fff; }
+    .btn-secondary { background: #1a1a36; border: 1px solid #2a2a50; color: #9090c0; flex: 0 0 auto; padding: 14px 20px; }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+
+    /* Feedback panel (shown after submit) */
+    .feedback-panel { display: none; background: #0f0f26; border: 1px solid #1e1e3e;
+      border-radius: 16px; padding: 28px; width: 100%; max-width: 620px; margin-bottom: 20px; }
+    .feedback-panel.visible { display: block; }
+    .feedback-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .score-pill { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
+    .score-great { background: rgba(52,211,153,.15); color: #34d399; border: 1px solid rgba(52,211,153,.3); }
+    .score-good  { background: rgba(124,101,232,.15); color: #a78cf5; border: 1px solid rgba(124,101,232,.3); }
+    .score-avg   { background: rgba(251,191,36,.15); color: #fbbf24; border: 1px solid rgba(251,191,36,.3); }
+    .score-low   { background: rgba(248,113,113,.15); color: #f87171; border: 1px solid rgba(248,113,113,.3); }
+    .fb-section { margin-bottom: 16px; }
+    .fb-section-title { font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 8px; }
+    .fb-section-title.green { color: #34d399; }
+    .fb-section-title.amber { color: #fbbf24; }
+    .fb-section-title.purple { color: #a78cf5; }
+    .fb-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fb-list li { font-size: 13px; color: #b0b0d8; line-height: 1.5;
+      padding-left: 16px; position: relative; }
+    .fb-list li::before { content: "•"; position: absolute; left: 0; }
+    .fb-list.green li::before { color: #34d399; }
+    .fb-list.amber li::before { color: #fbbf24; }
+    .suggestion-box { background: rgba(124,101,232,.08); border: 1px solid rgba(124,101,232,.2);
+      border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #b8a8f5; line-height: 1.6; }
+
+    /* Loading state */
+    .submitting { display: none; flex-direction: column; align-items: center;
+      gap: 12px; padding: 16px 0; }
+    .spinner { width: 32px; height: 32px; border: 3px solid #1e1e3e;
+      border-top-color: #7c65e8; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .submitting p { font-size: 13px; color: #6b6b9a; }
+
+    .error-msg { color: #f87171; font-size: 13px; margin-top: 8px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">AI Interview</div>
+    <div class="progress-label" id="progressLabel">Question 1 of 8</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div id="categoryBadge" class="category-badge">Loading...</div>
+
+  <div class="question-card">
+    <div class="q-num" id="qNum">Question 1</div>
+    <div class="q-text" id="qText">Loading question…</div>
+  </div>
+
+  <div class="answer-card" id="answerCard">
+    <div class="answer-label">Your Answer</div>
+    <textarea id="answerInput" placeholder="Type your answer here…" maxlength="3000"></textarea>
+    <div class="char-count" id="charCount">0 / 3000</div>
+    <div class="submitting" id="submitting">
+      <div class="spinner"></div>
+      <p>Evaluating your answer…</p>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="feedback-panel" id="feedbackPanel">
+    <div class="feedback-header">
+      <span style="font-size:14px;font-weight:700;color:#e0e0f8;">Feedback</span>
+      <span class="score-pill" id="scorePill"></span>
+    </div>
+    <div class="fb-section" id="strengthsSection">
+      <div class="fb-section-title green">Strengths</div>
+      <ul class="fb-list green" id="strengthsList"></ul>
+    </div>
+    <div class="fb-section" id="improvSection">
+      <div class="fb-section-title amber">Areas to Improve</div>
+      <ul class="fb-list amber" id="improvList"></ul>
+    </div>
+    <div class="fb-section">
+      <div class="fb-section-title purple">Suggested Approach</div>
+      <div class="suggestion-box" id="suggestionBox"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" id="skipBtn" onclick="skipQuestion()">Skip</button>
+    <button class="btn btn-primary" id="actionBtn" onclick="handleAction()">Submit Answer →</button>
+  </div>
+
+  <script>
+    const interviewId = {{ interview_id }};
+    let currentOrder = 1;
+    let totalQuestions = 8;
+    let feedbackShown = false;
+
+    async function loadQuestion(order) {
+      try {
+        const res = await fetch(`/interview/${interviewId}/question/${order}`);
+        if (!res.ok) throw new Error("Failed to load question");
+        const data = await res.json();
+        totalQuestions = data.total_questions;
+        currentOrder = order;
+        feedbackShown = false;
+
+        document.getElementById("qNum").textContent = "Question " + order;
+        document.getElementById("qText").textContent = data.question_text;
+        document.getElementById("progressLabel").textContent = `Question ${order} of ${totalQuestions}`;
+        document.getElementById("progressFill").style.width = ((order - 1) / totalQuestions * 100) + "%";
+        document.getElementById("categoryBadge").textContent = (data.category || "general").replace(/\b\w/g, c => c.toUpperCase());
+
+        document.getElementById("answerInput").value = "";
+        document.getElementById("charCount").textContent = "0 / 3000";
+        document.getElementById("answerCard").style.display = "block";
+        document.getElementById("feedbackPanel").classList.remove("visible");
+        document.getElementById("actionBtn").textContent = "Submit Answer →";
+        document.getElementById("actionBtn").disabled = false;
+        document.getElementById("skipBtn").style.display = "";
+        document.getElementById("errorMsg").style.display = "none";
+      } catch (err) {
+        document.getElementById("qText").textContent = "Error loading question: " + err.message;
+      }
+    }
+
+    document.getElementById("answerInput").addEventListener("input", function() {
+      document.getElementById("charCount").textContent = this.value.length + " / 3000";
+    });
+
+    async function handleAction() {
+      if (feedbackShown) {
+        // Move to next
+        const next = currentOrder + 1;
+        if (next > totalQuestions) {
+          window.location.href = "/results/" + interviewId;
+        } else {
+          loadQuestion(next);
+        }
+        return;
+      }
+
+      const answer = document.getElementById("answerInput").value.trim();
+      if (!answer) {
+        const e = document.getElementById("errorMsg");
+        e.textContent = "Please write an answer before submitting.";
+        e.style.display = "block";
+        return;
+      }
+
+      document.getElementById("actionBtn").disabled = true;
+      document.getElementById("skipBtn").style.display = "none";
+      document.getElementById("submitting").style.display = "flex";
+      document.getElementById("errorMsg").style.display = "none";
+
+      try {
+        const res = await fetch(`/interview/${interviewId}/answer/${currentOrder}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answer_text: answer }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Submission failed");
+
+        // We need to fetch feedback to show it
+        const fbRes = await fetch(`/feedback/${interviewId}`);
+        const fbData = await fbRes.json();
+        const qFeedback = fbData.questions.find(q => q.order_num === currentOrder);
+
+        document.getElementById("submitting").style.display = "none";
+        showFeedback(qFeedback);
+
+        if (data.interview_complete) {
+          document.getElementById("actionBtn").textContent = "View Results →";
+        } else {
+          document.getElementById("actionBtn").textContent = "Next Question →";
+        }
+        document.getElementById("actionBtn").disabled = false;
+        document.getElementById("progressFill").style.width = (currentOrder / totalQuestions * 100) + "%";
+        feedbackShown = true;
+
+      } catch (err) {
+        document.getElementById("submitting").style.display = "none";
+        document.getElementById("actionBtn").disabled = false;
+        document.getElementById("skipBtn").style.display = "";
+        const e = document.getElementById("errorMsg");
+        e.textContent = err.message;
+        e.style.display = "block";
+      }
+    }
+
+    function showFeedback(q) {
+      if (!q || !q.feedback) return;
+      const fb = q.feedback;
+
+      // Score pill
+      const score = q.score || 0;
+      const pill = document.getElementById("scorePill");
+      pill.textContent = score.toFixed(1) + " / 10";
+      pill.className = "score-pill " + (score >= 8 ? "score-great" : score >= 6.5 ? "score-good" : score >= 5 ? "score-avg" : "score-low");
+
+      // Strengths
+      const sl = document.getElementById("strengthsList");
+      sl.innerHTML = (fb.strengths || []).map(s => `<li>${s}</li>`).join("");
+
+      // Improvements
+      const il = document.getElementById("improvList");
+      il.innerHTML = (fb.improvements || []).map(s => `<li>${s}</li>`).join("");
+
+      // Suggestion
+      document.getElementById("suggestionBox").textContent = fb.suggestion || "";
+
+      document.getElementById("feedbackPanel").classList.add("visible");
+      document.getElementById("feedbackPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function skipQuestion() {
+      const next = currentOrder + 1;
+      if (next > totalQuestions) {
+        await fetch(`/interview/${interviewId}/finalize`, { method: "POST" });
+        window.location.href = "/results/" + interviewId;
+      } else {
+        loadQuestion(next);
+      }
+    }
+
+    // Init
+    loadQuestion(1);
+  </script>
+</body>
+</html>

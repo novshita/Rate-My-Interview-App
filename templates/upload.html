@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Resume — AI Interview</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09091a; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; padding: 48px 16px 64px;
+    }
+    .back { align-self: flex-start; display: flex; align-items: center; gap: 6px;
+      color: #6b6b9a; font-size: 13px; text-decoration: none; margin-bottom: 40px;
+      transition: color 0.15s; }
+    .back:hover { color: #c0c0e0; }
+    .meta-badge { display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(110,86,207,.12); border: 1px solid rgba(110,86,207,.3);
+      border-radius: 999px; padding: 6px 16px; font-size: 12px; color: #b8a8f5; margin-bottom: 28px; }
+    .meta-dot { width: 5px; height: 5px; background: #7c65e8; border-radius: 50%; }
+    h1 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; text-align: center;
+      letter-spacing: -.02em; margin-bottom: 10px; }
+    h1 span { color: #7c65e8; }
+    .subtitle { font-size: .95rem; color: #7070a0; text-align: center; margin-bottom: 36px; }
+    .card { background: #111128; border: 1px solid #1e1e3e; border-radius: 16px;
+      padding: 32px; width: 100%; max-width: 480px; }
+    .dropzone { border: 2px dashed #2e2e58; border-radius: 12px; padding: 40px 20px;
+      text-align: center; cursor: pointer; transition: border-color .2s, background .2s;
+      margin-bottom: 20px; position: relative; }
+    .dropzone:hover, .dropzone.drag-over { border-color: #7c65e8; background: rgba(124,101,232,.06); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer;
+      width: 100%; height: 100%; }
+    .drop-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+    .drop-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .drop-hint { font-size: 12px; color: #5a5a8a; }
+    .drop-selected { display: none; font-size: 13px; color: #7c65e8; font-weight: 600; margin-top: 8px; }
+    .divider { display: flex; align-items: center; gap: 12px; color: #2e2e58; font-size: 12px; margin-bottom: 20px; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #1e1e3e; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 14px; background: linear-gradient(135deg,#7c65e8,#5b47c5); border: none;
+      border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: opacity .15s, transform .1s; }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .loading { display: none; flex-direction: column; align-items: center; gap: 16px; padding: 20px 0 0; }
+    .spinner { width: 36px; height: 36px; border: 3px solid #1e1e3e; border-top-color: #7c65e8;
+      border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading p { font-size: 13px; color: #7070a0; text-align: center; }
+    .error-msg { display: none; color: #f87171; font-size: 13px; margin-top: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <a href="/" class="back">← Back</a>
+  <div class="meta-badge"><div class="meta-dot"></div><span id="roleBadge">Loading...</span></div>
+  <h1>Upload your <span>resume</span></h1>
+  <p class="subtitle">We'll analyze it and generate tailored questions for you.</p>
+
+  <div class="card">
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="hidden" name="role" id="roleInput" />
+      <input type="hidden" name="seniority" id="seniorityInput" />
+      <div class="dropzone" id="dropzone">
+        <input type="file" name="file" id="fileInput" accept=".pdf" required />
+        <span class="drop-icon">📄</span>
+        <div class="drop-title">Drop your PDF here</div>
+        <div class="drop-hint">or click to browse — PDF only, max 5MB</div>
+        <div class="drop-selected" id="fileName"></div>
+      </div>
+      <div class="divider">ready to upload</div>
+      <button type="submit" class="btn" id="submitBtn" disabled>
+        Analyze &amp; Start Interview →
+      </button>
+    </form>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Analyzing your resume and generating questions…<br>This takes about 10–15 seconds.</p>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role") || "Frontend Engineer";
+    const seniority = params.get("seniority") || "Mid-Level";
+    document.getElementById("roleInput").value = role;
+    document.getElementById("seniorityInput").value = seniority;
+    document.getElementById("roleBadge").textContent = role + " · " + seniority;
+
+    const fileInput = document.getElementById("fileInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const fileNameEl = document.getElementById("fileName");
+    const dropzone = document.getElementById("dropzone");
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        fileNameEl.textContent = "✓ " + fileInput.files[0].name;
+        fileNameEl.style.display = "block";
+        submitBtn.disabled = false;
+      }
+    });
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("drag-over"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag-over"));
+    dropzone.addEventListener("drop", e => { e.preventDefault(); dropzone.classList.remove("drag-over"); });
+
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById("errorMsg");
+      errorEl.style.display = "none";
+      document.getElementById("uploadForm").style.display = "none";
+      document.getElementById("loading").style.display = "flex";
+      const formData = new FormData(e.target);
+      try {
+        const res = await fetch("/resume/upload", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Upload failed");
+        window.location.href = "/interview/" + data.interview_id;
+      } catch (err) {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("uploadForm").style.display = "block";
+        errorEl.textContent = err.message;
+        errorEl.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
