@@ -1,3 +1,8 @@
+<picture>
+   <source media="(prefers-color-scheme: dark)" srcset="art/header-dark.png">
+   <img alt="Logo for Rate My Interview App" src="art/header-light.png">
+</picture>
+
 # AI Interview Assistant
 
 An AI-powered interview preparation app that analyzes your resume, generates tailored interview questions, evaluates your answers, and tracks your progress.
