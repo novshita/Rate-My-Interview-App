@@ -1,230 +1,701 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Interview Assistant</title>
+  <title>InterviewAI — Interviews that know you</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      background: #09091a;
+      background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #1a0033 100%);
       color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 48px 16px 64px;
+      overflow-x: hidden;
     }
 
-    /* Badge */
-    .badge {
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      max-width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #b8b8d4;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-signin {
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid #6b6b9a;
+      border-radius: 8px;
+      color: #b8b8d4;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .btn-signin:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+
+    .btn-signup {
+      padding: 8px 24px;
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .btn-signup:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Main container */
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 60px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    /* Left side */
+    .left-section {
+      max-width: 500px;
+    }
+
+    .version-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(110, 86, 207, 0.18);
-      border: 1px solid rgba(110, 86, 207, 0.4);
-      border-radius: 999px;
-      padding: 5px 14px;
+      gap: 8px;
+      background: rgba(255, 0, 110, 0.1);
+      border: 1px solid rgba(255, 0, 110, 0.3);
+      border-radius: 20px;
+      padding: 6px 14px;
       font-size: 12px;
-      color: #b8a8f5;
-      margin-bottom: 32px;
-    }
-    .badge::before {
-      content: "•";
-      color: #7c65e8;
+      color: #ff6b9d;
+      margin-bottom: 24px;
     }
 
-    /* Hero */
-    h1 {
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+    .version-badge::before {
+      content: "✦";
+      color: #ff006e;
     }
-    h1 span { color: #7c65e8; }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 .highlight {
+      color: #ff006e;
+    }
 
     .subtitle {
-      font-size: 1rem;
-      color: #9191b8;
-      text-align: center;
-      max-width: 420px;
+      font-size: 16px;
+      color: #b8b8d4;
       line-height: 1.6;
       margin-bottom: 40px;
     }
 
-    /* Card */
-    .card {
-      background: #111128;
-      border: 1px solid #1e1e3e;
+    /* Form card */
+    .form-card {
+      background: rgba(20, 10, 40, 0.6);
+      border: 1px solid rgba(255, 0, 110, 0.2);
       border-radius: 16px;
-      padding: 32px;
-      width: 100%;
-      max-width: 520px;
-      margin-bottom: 56px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
     }
 
-    .label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6b6b9a;
-      margin-bottom: 12px;
-    }
-
-    /* Role grid */
-    .role-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+    .form-section {
       margin-bottom: 24px;
     }
 
-    .chip {
-      background: #1a1a36;
-      border: 1px solid #2a2a50;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13px;
+    .form-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7a7a9e;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .role-btn {
+      background: rgba(100, 50, 150, 0.2);
+      border: 1px solid rgba(255, 0, 110, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
       color: #c0c0e0;
       cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
       text-align: center;
-      transition: all 0.15s;
-      user-select: none;
     }
-    .chip:hover { border-color: #7c65e8; color: #fff; }
-    .chip.active {
-      background: #7c65e8;
-      border-color: #7c65e8;
+
+    .role-btn:hover {
+      border-color: #ff006e;
+      background: rgba(255, 0, 110, 0.15);
+      color: #fff;
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border-color: transparent;
       color: #fff;
       font-weight: 600;
     }
 
-    /* Seniority row */
-    .seniority-row {
+    .level-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 10px;
     }
 
-    /* CTA button */
+    .level-btn {
+      background: rgba(100, 50, 150, 0.2);
+      border: 1px solid rgba(255, 0, 110, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      color: #c0c0e0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .level-btn:hover {
+      border-color: #ff006e;
+      background: rgba(255, 0, 110, 0.15);
+      color: #fff;
+    }
+
+    .level-btn.active {
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .resume-upload {
+      background: rgba(100, 50, 150, 0.1);
+      border: 2px dashed rgba(255, 0, 110, 0.4);
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .resume-upload:hover {
+      border-color: #ff006e;
+      background: rgba(255, 0, 110, 0.1);
+    }
+
+    .resume-upload input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .upload-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: #7a7a9e;
+    }
+
+    .upload-file-name {
+      font-size: 12px;
+      color: #ff006e;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
     .btn-start {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       width: 100%;
       padding: 14px;
-      background: linear-gradient(135deg, #7c65e8, #5b47c5);
+      background: linear-gradient(135deg, #ff006e, #a100f2);
       border: none;
       border-radius: 10px;
       color: #fff;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    .btn-start:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn-start:active { transform: translateY(0); }
-    .btn-start:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-
-    /* Features */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      max-width: 520px;
-      width: 100%;
-    }
-    @media (max-width: 480px) {
-      .features { grid-template-columns: 1fr; }
-      .role-grid { grid-template-columns: 1fr 1fr; }
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .feature { text-align: center; }
-    .feature-icon {
-      font-size: 20px;
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 0, 110, 0.3);
+    }
+
+    .btn-start:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .social-proof {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #7a7a9e;
+    }
+
+    .avatars {
+      display: flex;
+      justify-content: center;
+      gap: -8px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(20, 10, 40, 0.6);
+      margin-left: -8px;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-1 {
+      background: linear-gradient(135deg, #a100f2, #ff006e);
+    }
+
+    .avatar-2 {
+      background: linear-gradient(135deg, #0099ff, #00ccff);
+    }
+
+    .avatar-3 {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+
+    .avatar-4 {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+    }
+
+    /* Right side - Feature cards */
+    .right-section {
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-card {
+      position: absolute;
+      background: rgba(100, 50, 150, 0.3);
+      border: 1px solid rgba(255, 0, 110, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      width: 220px;
+      box-shadow: 0 8px 32px rgba(255, 0, 110, 0.1);
+    }
+
+    .feature-card.card-1 {
+      top: 0;
+      right: 40px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .feature-card.card-2 {
+      bottom: 80px;
+      left: 0;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+
+    .feature-card.card-3 {
+      bottom: 0;
+      right: 80px;
+      animation: float 4.5s ease-in-out infinite 1s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .feature-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff006e;
       margin-bottom: 8px;
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .feature h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #e0e0f8; }
-    .feature p { font-size: 12px; color: #6b6b9a; line-height: 1.5; }
+
+    .feature-card-icon {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .feature-card-content {
+      font-size: 12px;
+      color: #c0c0e0;
+      line-height: 1.5;
+    }
+
+    .ai-brain {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #ff006e, #a100f2);
+      border-radius: 50%;
+      opacity: 0.4;
+      filter: blur(40px);
+      z-index: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+      }
+
+      .right-section {
+        display: none;
+      }
+
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
   </style>
 </head>
+
 <body>
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">𝓐</div>
+      InterviewAI
+    </div>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+    <div class="nav-auth">
+      <button class="btn-signin">Sign in</button>
+      <button class="btn-signup">Sign up</button>
+    </div>
+  </nav>
 
-  <div class="badge">v2.1 — Now with adaptive follow-ups</div>
+  <div class="main-container">
+    <!-- Left Section -->
+    <div class="left-section">
+      <div class="version-badge">v2.1 — Resume-aware interviews</div>
 
-  <h1>Ace your next<br><span>interview.</span></h1>
-  <p class="subtitle">Practice with an AI interviewer that asks real questions, gives honest feedback, and helps you grow.</p>
+      <h1>Interviews that <span class="highlight">know you.</span></h1>
 
-  <div class="card">
-    <div class="label">Role</div>
-    <div class="role-grid" id="roleGrid">
-      <div class="chip active" data-value="Frontend Engineer">Frontend Engineer</div>
-      <div class="chip" data-value="Product Manager">Product Manager</div>
-      <div class="chip" data-value="Data Scientist">Data Scientist</div>
-      <div class="chip" data-value="Backend Engineer">Backend Engineer</div>
-      <div class="chip" data-value="UX Designer">UX Designer</div>
+      <p class="subtitle">Upload your resume. Pick your role. Get 8 hyper-personalized interview questions with honest
+        AI feedback — no fluff, no filler.</p>
+
+      <div class="form-card">
+        <form id="interviewForm">
+          <!-- Role Selection -->
+          <div class="form-section">
+            <label class="form-label">Role</label>
+            <div class="role-grid">
+              <button type="button" class="role-btn" data-role="Frontend Engineer">Frontend Engineer</button>
+              <button type="button" class="role-btn" data-role="Product Manager">Product Manager</button>
+              <button type="button" class="role-btn" data-role="Data Scientist">Data Scientist</button>
+              <button type="button" class="role-btn" data-role="Backend Engineer">Backend Engineer</button>
+            </div>
+          </div>
+
+          <!-- Level Selection -->
+          <div class="form-section">
+            <label class="form-label">Level</label>
+            <div class="level-grid">
+              <button type="button" class="level-btn" data-level="Junior">Junior</button>
+              <button type="button" class="level-btn active" data-level="Mid-Level">Mid-Level</button>
+              <button type="button" class="level-btn" data-level="Senior">Senior</button>
+            </div>
+          </div>
+
+          <!-- Resume Upload -->
+          <div class="form-section">
+            <label class="form-label">Resume <span style="color: #7a7a9e;">(optional)</span></label>
+            <div class="resume-upload" id="dropzone">
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx" />
+              <div class="upload-icon">📄</div>
+              <div class="upload-title">Drop your resume here</div>
+              <div class="upload-hint">or click to browse — PDF, DOC, DOCX only</div>
+              <div class="upload-file-name" id="fileName"></div>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button type="submit" class="btn-start" id="startBtn">
+            Start Interview →
+          </button>
+        </form>
+
+        <!-- Social Proof -->
+        <div class="social-proof">
+          <div class="avatars">
+            <div class="avatar avatar-1"></div>
+            <div class="avatar avatar-2"></div>
+            <div class="avatar avatar-3"></div>
+            <div class="avatar avatar-4"></div>
+          </div>
+          2,400+ candidates practiced this week
+        </div>
+      </div>
     </div>
 
-    <div class="label">Seniority</div>
-    <div class="seniority-row" id="seniorityGrid">
-      <div class="chip" data-value="Junior">Junior</div>
-      <div class="chip active" data-value="Mid-Level">Mid-Level</div>
-      <div class="chip" data-value="Senior">Senior</div>
-    </div>
+    <!-- Right Section - Feature Cards -->
+    <div class="right-section">
+      <div class="ai-brain"></div>
 
-    <button class="btn-start" id="startBtn" onclick="startInterview()">
-      Start Interview &nbsp;→
-    </button>
-  </div>
+      <div class="feature-card card-1">
+        <div class="feature-card-title">
+          <div class="feature-card-icon">⚡</div>
+          AI Interviewer
+        </div>
+        <div class="feature-card-content">
+          Active Session
+        </div>
+      </div>
 
-  <div class="features">
-    <div class="feature">
-      <span class="feature-icon">🤖</span>
-      <h3>AI-Powered Questions</h3>
-      <p>Tailored to your role and seniority level</p>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">📊</span>
-      <h3>Detailed Scoring</h3>
-      <p>Per-answer feedback with strengths and gaps</p>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">⚡</span>
-      <h3>Real-time Analysis</h3>
-      <p>Instant evaluation of structure and depth</p>
+      <div class="feature-card card-2">
+        <div class="feature-card-title">
+          <div class="feature-card-icon">⏱️</div>
+          Active Session
+        </div>
+        <div class="feature-card-content">
+          Real-time scoring
+        </div>
+      </div>
+
+      <div class="feature-card card-3">
+        <div class="feature-card-title">
+          <div class="feature-card-icon">🧠</div>
+          AI Interviewer
+        </div>
+        <div class="feature-card-content">
+          Timed answers · Performance analysis
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     let selectedRole = "Frontend Engineer";
-    let selectedSeniority = "Mid-Level";
+    let selectedLevel = "Mid-Level";
+    let selectedFile = null;
 
-    function setupChips(gridId, callback) {
-      const grid = document.getElementById(gridId);
-      grid.querySelectorAll(".chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          grid.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-          callback(chip.dataset.value);
-        });
+    // Role selection
+    document.querySelectorAll(".role-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRole = btn.dataset.role;
       });
-    }
+    });
 
-    setupChips("roleGrid", v => { selectedRole = v; });
-    setupChips("seniorityGrid", v => { selectedSeniority = v; });
+    // Pre-select first role
+    document.querySelector(".role-btn").classList.add("active");
 
-    function startInterview() {
-      const params = new URLSearchParams({ role: selectedRole, seniority: selectedSeniority });
-      window.location.href = "/upload?" + params.toString();
-    }
+    // Level selection
+    document.querySelectorAll(".level-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLevel = btn.dataset.level;
+      });
+    });
+
+    // File upload
+    const fileInput = document.getElementById("fileInput");
+    const fileNameEl = document.getElementById("fileName");
+    const dropzone = document.getElementById("dropzone");
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        selectedFile = fileInput.files[0];
+        fileNameEl.textContent = "✓ " + selectedFile.name;
+        fileNameEl.style.display = "block";
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = "#ff006e";
+      dropzone.style.background = "rgba(255, 0, 110, 0.15)";
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.style.borderColor = "rgba(255, 0, 110, 0.4)";
+      dropzone.style.background = "rgba(100, 50, 150, 0.1)";
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = "rgba(255, 0, 110, 0.4)";
+      dropzone.style.background = "rgba(100, 50, 150, 0.1)";
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        selectedFile = e.dataTransfer.files[0];
+        fileNameEl.textContent = "✓ " + selectedFile.name;
+        fileNameEl.style.display = "block";
+      }
+    });
+
+    // Form submission
+    document.getElementById("interviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!selectedFile) {
+        alert("Please upload a resume to continue.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+      formData.append("role", selectedRole);
+      formData.append("seniority", selectedLevel);
+
+      try {
+        const res = await fetch("/resume/upload", { method: "POST", body: formData });
+        let data = null;
+        const ct = (res.headers.get("content-type") || "");
+        if (ct.includes("application/json")) {
+          data = await res.json();
+        } else if (!res.ok) {
+          const txt = await res.text();
+          throw new Error(txt || "Upload failed");
+        } else {
+          data = {};
+        }
+        if (!res.ok) throw new Error(data?.detail || "Upload failed");
+        window.location.href = "/interview/" + data.interview_id;
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    });
   </script>
 </body>
+
 </html>
