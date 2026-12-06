@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<title>Rate My Interview</title>
+<title>Rate My Interview</title><link rel="icon" type="image/svg+xml" href="/static/logo.svg">
 <script src="/static/landing/react.js"></script><script src="/static/landing/react-dom.js"></script><script src="/static/landing/runtime.js"></script>
 <meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="8000"></head>
 <body>
@@ -46,26 +46,26 @@
 }
 </style>
 <style>
-:root{--paper:#F3EFE6;--panel:#E9E4D8;--ink:#1B1D22;--muted:#6A675F;--hair:rgba(27,29,34,.12)}
+:root{--paper:#F2EFE7;--panel:rgba(122,76,96,.09);--ink:#2B1F28;--muted:#5E4E57;--hair:rgba(43,31,40,.12)}
 *{box-sizing:border-box}
-body{margin:0;background:#F3EFE6;color:#1B1D22;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:#F2EFE7;color:#2B1F28;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,textarea,input{font-family:inherit;color:inherit}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6A675F}
+.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#5E4E57}
 .h1{font-size:clamp(52px,5.8vw,90px);line-height:.95;letter-spacing:-.035em;font-weight:500;margin:0}
 .h2{font-size:clamp(40px,4.8vw,76px);line-height:.98;letter-spacing:-.03em;font-weight:500;margin:0}
 .h3{font-size:clamp(28px,3vw,44px);line-height:1;letter-spacing:-.025em;font-weight:500;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#F3EFE6;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#FCF5EB;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--accent)}
 .btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#F3EFE6}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(27,29,34,.12);background:transparent;font-size:14px;cursor:pointer}
+.btn-ghost:hover{background:var(--ink);color:#FCF5EB}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(43,31,40,.12);background:transparent;font-size:14px;cursor:pointer}
 .chip:hover{border-color:var(--ink)}
-.chip.on{background:var(--ink);color:#F3EFE6;border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#FCF5EB;border-color:var(--ink)}
 .navlink{color:var(--ink);text-decoration:none;font-size:14px;padding:12px 4px}
 .navlink:hover{color:var(--accent)}
 #nav{position:absolute;top:0;left:0;right:0;z-index:40;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-#nav.stuck{position:fixed;background:rgba(243,239,230,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(27,29,34,.12)}
+#nav.stuck{position:fixed;background:rgba(219,207,209,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(43,31,40,.12)}
 [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].in{opacity:1;transform:none}
 body.motion-paused [data-reveal],body.motion-paused .sheet{transition:none}
@@ -73,9 +73,9 @@ body.motion-paused [data-reveal],body.motion-paused .sheet{transition:none}
 .gcard:hover .sa,.gcard:focus-within .sa{transform:rotate(-6deg) translate(-26px,-10px)}
 .gcard:hover .sb,.gcard:focus-within .sb{transform:rotate(5deg) translate(24px,-4px)}
 .mw{opacity:.15}
-.card{border:1px solid rgba(27,29,34,.12);border-radius:20px;background:rgba(255,255,255,.4)}
+.card{border:1px solid rgba(43,31,40,.12);border-radius:20px;background:rgba(255,255,255,.4)}
 .pal-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:transparent;font-size:15px;text-align:left;cursor:pointer}
-.pal-row:hover,.pal-row:focus-visible{background:#E9E4D8}
+.pal-row:hover,.pal-row:focus-visible{background:rgba(122,76,96,.09)}
 .step{min-height:440px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:767px){
@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </style>
 </helmet>
 
-<div id="root" style="--accent: {{accent}}; position: relative; min-height: 9400px; background: #F3EFE6" data-canvas-width="1440" data-canvas-height="8000" data-document-role="page" data-label="Rate My Interview, landing page">
+<div id="root" style="--accent: {{accent}}; position: relative; min-height: 9400px; background: #F2EFE7" data-canvas-width="1440" data-canvas-height="8000" data-document-role="page" data-label="Rate My Interview, landing page">
 
 <!-- progress bar -->
 <div aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:2px;z-index:90;background:transparent"><div id="prog" style="height:2px;width:0;background:var(--accent)"></div></div>
@@ -98,7 +98,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <header id="nav">
   <div style="max-width:1280px;margin:0 auto;padding:18px clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:16px">
     <a href="#top" style="display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em">
-      <svg width="22" height="22" sc-camel-view-box="0 0 22 22" aria-hidden="true"><rect x="2.5" y="2.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M6.5 13.5l3-3 2.5 2.5 4-5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <img src="/static/logo.svg" alt="" width="30" height="30">
       Rate My Interview
     </a>
     <nav class="nav-links" style="display:flex;gap:28px" aria-label="Sections">
@@ -117,8 +117,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <!-- HERO -->
 <section id="top" style="position:relative;height:2080px">
   <div id="hero-stick" style="position:sticky;top:0;height:1000px;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(27,29,34,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(27,29,34,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)"></div>
-    <div aria-hidden="true" style="position:absolute;top:-220px;right:-160px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(58,75,255,.22),rgba(58,75,255,0) 66%)"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(43,31,40,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(43,31,40,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)"></div>
+    <div aria-hidden="true" style="position:absolute;top:-220px;right:-160px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(138,124,157,.45),rgba(138,124,157,0) 66%)"></div>
     <canvas id="hero-cv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
     <div id="hlab" aria-hidden="true" style="position:absolute;left:74%;top:760px;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--accent);pointer-events:none"><span style="grid-area:1/1">A conversation, not a form</span><span style="grid-area:1/1;opacity:0">It asks the question</span><span style="grid-area:1/1;opacity:0">You answer, it scores</span></div>
 
@@ -126,9 +126,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
       <div style="max-width:min(760px,100%)">
         <div class="crumb" data-reveal="">Rate My Interview / 01</div>
         <h1 class="h1" style="margin-top:22px" data-reveal="">Practice interviews that <span class="serif">talk back.</span></h1>
-        <p data-reveal="" style="margin:22px 0 0;max-width:520px;font-size:18px;line-height:1.5;color:#6A675F">Upload your resume, pick a role, and a local model writes eight questions around your own experience, then scores every answer. Nothing leaves your machine.</p>
+        <p data-reveal="" style="margin:22px 0 0;max-width:520px;font-size:18px;line-height:1.5;color:#5E4E57">Upload your resume, pick a role, and a local model writes eight questions around your own experience, then scores every answer. Nothing leaves your machine.</p>
 
-        <div data-reveal="" class="card" style="margin-top:30px;max-width:620px;padding:24px;background:rgba(243,239,230,.8);backdrop-filter:blur(8px)">
+        <div data-reveal="" class="card" style="margin-top:30px;max-width:620px;padding:24px;background:rgba(219,207,209,.8);backdrop-filter:blur(8px)">
           <div class="crumb">Try it out</div>
           <p style="margin:10px 0 0;font-size:17px;line-height:1.45">Pick a role, set your level and upload your resume to start a session.</p>
           <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
@@ -154,8 +154,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </section>
 
 <!-- STICKY STORY -->
-<section id="story" style="position:relative;height:2600px;background:#F3EFE6">
-  <div style="position:sticky;top:0;height:860px;overflow:hidden;border-top:1px solid rgba(27,29,34,.12)">
+<section id="story" style="position:relative;height:2600px;background:#F2EFE7">
+  <div style="position:sticky;top:0;height:860px;overflow:hidden;border-top:1px solid rgba(43,31,40,.12)">
     <canvas id="story-cv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3"></canvas>
     <div style="position:relative;max-width:1280px;margin:0 auto;padding:110px clamp(20px,5vw,72px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 56px;align-items:center">
       <div style="position:relative;min-height:380px">
@@ -164,61 +164,61 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
           <div id="ch0" style="position:absolute;inset:0">
             <div class="crumb" style="color:var(--accent)">01 Read</div>
             <h2 class="h2" style="margin-top:14px">It reads your <span class="serif">resume.</span></h2>
-            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#6A675F">Drop in a PDF. The text is pulled out locally, then analysed for skills, experience, strengths and gaps.</p>
+            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#5E4E57">Drop in a PDF. The text is pulled out locally, then analysed for skills, experience, strengths and gaps.</p>
           </div>
           <div id="ch1" style="position:absolute;inset:0;opacity:0">
             <div class="crumb" style="color:var(--accent)">02 Ask</div>
             <h2 class="h2" style="margin-top:14px">It asks like an <span class="serif">interviewer.</span></h2>
-            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#6A675F">Eight questions tailored to your target role, your seniority and the gaps it just found, one at a time.</p>
+            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#5E4E57">Eight questions tailored to your target role, your seniority and the gaps it just found, one at a time.</p>
           </div>
           <div id="ch2" style="position:absolute;inset:0;opacity:0">
             <div class="crumb" style="color:var(--accent)">03 Score</div>
             <h2 class="h2" style="margin-top:14px">It scores like a <span class="serif">coach.</span></h2>
-            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#6A675F">Instant feedback after each answer, then an overall score with a breakdown by category.</p>
+            <p style="margin:20px 0 0;max-width:440px;font-size:17px;line-height:1.5;color:#5E4E57">Instant feedback after each answer, then an overall score with a breakdown by category.</p>
           </div>
         </div>
       </div>
 
       <div id="win-slot" style="position:relative;height:540px;perspective:1400px">
-        <div id="win" style="position:absolute;inset:0;border-radius:16px;border:1px solid rgba(27,29,34,.12);background:#FBF9F4;box-shadow:0 40px 80px -30px rgba(0,0,0,.35);overflow:hidden;transform-origin:50% 60%;transform:perspective(1400px) rotateX(28deg) rotateY(-18deg);opacity:.4">
-          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(27,29,34,.12);background:#E9E4D8">
-            <div aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span></div>
-            <div style="flex:1;max-width:320px;padding:6px 12px;border-radius:999px;background:#FBF9F4;font-size:12px;color:#6A675F">localhost:8000</div>
+        <div id="win" style="position:absolute;inset:0;border-radius:16px;border:1px solid rgba(43,31,40,.12);background:#FCF5EB;box-shadow:0 40px 80px -30px rgba(0,0,0,.35);overflow:hidden;transform-origin:50% 60%;transform:perspective(1400px) rotateX(28deg) rotateY(-18deg);opacity:.4">
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(43,31,40,.12);background:rgba(122,76,96,.09)">
+            <div aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span></div>
+            <div style="flex:1;max-width:320px;padding:6px 12px;border-radius:999px;background:#FCF5EB;font-size:12px;color:#5E4E57">localhost:8000</div>
           </div>
           <div style="position:relative;height:calc(100% - 49px)">
             <!-- pane 0 -->
             <div id="pn0" style="position:absolute;inset:0;padding:28px">
               <div class="crumb">Upload resume</div>
-              <div style="margin-top:14px;border:1.5px dashed rgba(27,29,34,.3);border-radius:14px;padding:26px;display:flex;align-items:center;gap:16px">
+              <div style="margin-top:14px;border:1.5px dashed rgba(43,31,40,.3);border-radius:14px;padding:26px;display:flex;align-items:center;gap:16px">
                 <svg width="34" height="40" sc-camel-view-box="0 0 34 40" aria-hidden="true"><path d="M3 2h20l8 8v28H3z" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"></path><path d="M23 2v8h8" fill="none" stroke="var(--ink)" stroke-width="1.5"></path><path d="M9 20h16M9 26h16M9 32h10" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"></path></svg>
-                <div><div style="font-weight:500">resume.pdf</div><div style="font-size:13px;color:#6A675F;margin-top:2px">Reading text, 10–15 seconds</div></div>
+                <div><div style="font-weight:500">resume.pdf</div><div style="font-size:13px;color:#5E4E57;margin-top:2px">Reading text, 10–15 seconds</div></div>
               </div>
               <div class="crumb" style="margin-top:24px">Found so far</div>
               <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
-                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(27,29,34,.12);font-size:13px">Python</span>
-                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(27,29,34,.12);font-size:13px">FastAPI</span>
-                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(27,29,34,.12);font-size:13px">SQL</span>
+                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(43,31,40,.12);font-size:13px">Python</span>
+                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(43,31,40,.12);font-size:13px">FastAPI</span>
+                <span style="padding:8px 14px;border-radius:999px;border:1px solid rgba(43,31,40,.12);font-size:13px">SQL</span>
                 <span style="padding:8px 14px;border-radius:999px;border:1px dashed var(--accent);color:var(--accent);font-size:13px">Gap: system design</span>
               </div>
             </div>
             <!-- pane 1 -->
             <div id="pn1" style="position:absolute;inset:0;padding:28px;opacity:0">
-              <div style="display:flex;justify-content:space-between;align-items:center"><span class="crumb">Question 3 of 8</span><span style="font-size:12px;padding:5px 12px;border-radius:999px;background:#E9E4D8">Technical</span></div>
-              <div style="margin-top:10px;height:4px;border-radius:2px;background:rgba(27,29,34,.12)"><div style="width:37.5%;height:4px;border-radius:2px;background:var(--accent)"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span class="crumb">Question 3 of 8</span><span style="font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(122,76,96,.09)">Technical</span></div>
+              <div style="margin-top:10px;height:4px;border-radius:2px;background:rgba(43,31,40,.12)"><div style="width:37.5%;height:4px;border-radius:2px;background:var(--accent)"></div></div>
               <div style="margin-top:22px;font-size:22px;line-height:1.25;letter-spacing:-.015em;font-weight:500">Your API slows down under load. Where do you look first, and why?</div>
-              <div style="margin-top:18px;border:1px solid rgba(27,29,34,.12);border-radius:12px;padding:14px;height:120px;font-size:14px;color:#6A675F">Type your answer...</div>
-              <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#6A675F">0 / 3000</span><span style="padding:10px 18px;border-radius:999px;background:var(--ink);color:#F3EFE6;font-size:13px">Submit answer</span></div>
+              <div style="margin-top:18px;border:1px solid rgba(43,31,40,.12);border-radius:12px;padding:14px;height:120px;font-size:14px;color:#5E4E57">Type your answer...</div>
+              <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#5E4E57">0 / 3000</span><span style="padding:10px 18px;border-radius:999px;background:var(--ink);color:#FCF5EB;font-size:13px">Submit answer</span></div>
             </div>
             <!-- pane 2 -->
             <div id="pn2" style="position:absolute;inset:0;padding:28px;opacity:0">
               <div style="display:flex;gap:26px;align-items:center">
-                <div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) 281deg,rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:92px;height:92px;border-radius:50%;background:#FBF9F4;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:30px;font-weight:500;letter-spacing:-.03em">7.8</span><span style="font-size:11px;color:#6A675F">out of 10</span></div></div>
+                <div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) 281deg,rgba(43,31,40,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:92px;height:92px;border-radius:50%;background:#FCF5EB;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:30px;font-weight:500;letter-spacing:-.03em">7.8</span><span style="font-size:11px;color:#5E4E57">out of 10</span></div></div>
                 <div><div class="crumb">Overall</div><div class="serif" style="font-size:34px;line-height:1.05;margin-top:6px">Good, with room to grow.</div></div>
               </div>
               <div style="margin-top:26px;display:grid;gap:14px">
-                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Technical</span><span>7.5</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(27,29,34,.12)"><div style="width:75%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Behavioral</span><span>8.2</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(27,29,34,.12)"><div style="width:82%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Communication</span><span>7.6</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(27,29,34,.12)"><div style="width:76%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Technical</span><span>7.5</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(43,31,40,.12)"><div style="width:75%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Behavioral</span><span>8.2</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(43,31,40,.12)"><div style="width:82%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Communication</span><span>7.6</span></div><div style="margin-top:6px;height:6px;border-radius:3px;background:rgba(43,31,40,.12)"><div style="width:76%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>
               </div>
             </div>
           </div>
@@ -229,16 +229,16 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
     <!-- chapter index -->
     <div style="position:absolute;left:0;right:0;bottom:30px;z-index:4">
       <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
-        <div><div id="cl0" class="crumb" style="color:var(--ink)">01 Read</div><div style="margin-top:8px;height:2px;background:rgba(27,29,34,.12)"><div id="cf0" style="height:2px;width:0;background:var(--accent)"></div></div></div>
-        <div><div id="cl1" class="crumb">02 Ask</div><div style="margin-top:8px;height:2px;background:rgba(27,29,34,.12)"><div id="cf1" style="height:2px;width:0;background:var(--accent)"></div></div></div>
-        <div><div id="cl2" class="crumb">03 Score</div><div style="margin-top:8px;height:2px;background:rgba(27,29,34,.12)"><div id="cf2" style="height:2px;width:0;background:var(--accent)"></div></div></div>
+        <div><div id="cl0" class="crumb" style="color:var(--ink)">01 Read</div><div style="margin-top:8px;height:2px;background:rgba(43,31,40,.12)"><div id="cf0" style="height:2px;width:0;background:var(--accent)"></div></div></div>
+        <div><div id="cl1" class="crumb">02 Ask</div><div style="margin-top:8px;height:2px;background:rgba(43,31,40,.12)"><div id="cf1" style="height:2px;width:0;background:var(--accent)"></div></div></div>
+        <div><div id="cl2" class="crumb">03 Score</div><div style="margin-top:8px;height:2px;background:rgba(43,31,40,.12)"><div id="cf2" style="height:2px;width:0;background:var(--accent)"></div></div></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- MANIFESTO -->
-<section style="padding:200px clamp(20px,5vw,72px);border-top:1px solid rgba(27,29,34,.12)">
+<section style="padding:200px clamp(20px,5vw,72px);border-top:1px solid rgba(43,31,40,.12)">
   <div style="max-width:1100px;margin:0 auto">
     <div class="crumb" style="margin-bottom:28px" data-reveal="">Rate My Interview / 03</div>
     <p style="margin:0;font-size:clamp(36px,5.4vw,84px);line-height:1.04;letter-spacing:-.03em;font-weight:500">
@@ -248,7 +248,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </section>
 
 <!-- GALLERY -->
-<section id="gallery" style="padding:120px clamp(20px,5vw,72px);background:#E9E4D8">
+<section id="gallery" style="padding:120px clamp(20px,5vw,72px);background:rgba(122,76,96,.09)">
   <div style="max-width:1280px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
       <div data-reveal="">
@@ -262,52 +262,52 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
         <button class="chip {{ fDsOn }}" sc-camel-on-click="{{ pickDs }}">Data</button>
       </div>
     </div>
-    <p style="margin:18px 0 0;font-size:14px;color:#6A675F" data-reveal="">Sample sessions, shown as the history page lists them.</p>
+    <p style="margin:18px 0 0;font-size:14px;color:#5E4E57" data-reveal="">Sample sessions, shown as the history page lists them.</p>
 
     <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px" data-reveal="">
       <sc-if value="{{ showFe }}" hint-placeholder-val="{{ true }}">
         <article class="gcard" style="position:relative;padding-top:20px">
           <div style="position:relative;height:300px">
-            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:90%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:70%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:82%;background:rgba(27,29,34,.12)"></div></div></div>
-            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:75%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:60%;background:var(--accent);opacity:.5"></div></div></div>
-            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:90%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:70%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:82%;background:rgba(43,31,40,.12)"></div></div></div>
+            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:75%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:60%;background:var(--accent);opacity:.5"></div></div></div>
+            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
               <div class="crumb">Session 12 · 8 questions</div>
-              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 266deg,rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FBF9F4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">7.4</div></div><div class="serif" style="font-size:26px;line-height:1.05">Good</div></div>
-              <div style="font-size:13px;color:#6A675F">Strongest: Behavioral</div>
+              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 266deg,rgba(43,31,40,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FCF5EB;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">7.4</div></div><div class="serif" style="font-size:26px;line-height:1.05">Good</div></div>
+              <div style="font-size:13px;color:#5E4E57">Strongest: Behavioral</div>
             </div>
           </div>
           <h3 style="margin:22px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em">Frontend Engineer</h3>
-          <div style="margin-top:4px;font-size:14px;color:#6A675F">Mid-Level</div>
+          <div style="margin-top:4px;font-size:14px;color:#5E4E57">Mid-Level</div>
         </article>
       </sc-if>
       <sc-if value="{{ showPm }}" hint-placeholder-val="{{ true }}">
         <article class="gcard" style="position:relative;padding-top:20px">
           <div style="position:relative;height:300px">
-            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:80%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:92%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:66%;background:rgba(27,29,34,.12)"></div></div></div>
-            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:85%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:70%;background:var(--accent);opacity:.5"></div></div></div>
-            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:80%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:92%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:66%;background:rgba(43,31,40,.12)"></div></div></div>
+            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:85%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:70%;background:var(--accent);opacity:.5"></div></div></div>
+            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
               <div class="crumb">Session 9 · 8 questions</div>
-              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 292deg,rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FBF9F4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">8.1</div></div><div class="serif" style="font-size:26px;line-height:1.05">Excellent</div></div>
-              <div style="font-size:13px;color:#6A675F">Strongest: Communication</div>
+              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 292deg,rgba(43,31,40,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FCF5EB;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">8.1</div></div><div class="serif" style="font-size:26px;line-height:1.05">Excellent</div></div>
+              <div style="font-size:13px;color:#5E4E57">Strongest: Communication</div>
             </div>
           </div>
           <h3 style="margin:22px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em">Product Manager</h3>
-          <div style="margin-top:4px;font-size:14px;color:#6A675F">Senior</div>
+          <div style="margin-top:4px;font-size:14px;color:#5E4E57">Senior</div>
         </article>
       </sc-if>
       <sc-if value="{{ showDs }}" hint-placeholder-val="{{ true }}">
         <article class="gcard" style="position:relative;padding-top:20px">
           <div style="position:relative;height:300px">
-            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:72%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:88%;background:rgba(27,29,34,.12)"></div><div style="height:5px;width:60%;background:rgba(27,29,34,.12)"></div></div></div>
-            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:62%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:78%;background:var(--accent);opacity:.5"></div></div></div>
-            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FBF9F4;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="sheet sa" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(-2deg)"><div class="crumb">Questions</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:72%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:88%;background:rgba(43,31,40,.12)"></div><div style="height:5px;width:60%;background:rgba(43,31,40,.12)"></div></div></div>
+            <div class="sheet sb" style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);padding:20px;transform:rotate(2deg)"><div class="crumb">Categories</div><div style="margin-top:12px;display:grid;gap:9px"><div style="height:5px;width:62%;background:var(--accent);opacity:.5"></div><div style="height:5px;width:78%;background:var(--accent);opacity:.5"></div></div></div>
+            <div style="position:absolute;inset:0 18px;border-radius:14px;background:#FCF5EB;border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
               <div class="crumb">Session 4 · 8 questions</div>
-              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 248deg,rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FBF9F4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">6.9</div></div><div class="serif" style="font-size:26px;line-height:1.05">Getting there</div></div>
-              <div style="font-size:13px;color:#6A675F">Work on: Technical depth</div>
+              <div style="display:flex;align-items:center;gap:18px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--accent) 248deg,rgba(43,31,40,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:64px;height:64px;border-radius:50%;background:#FCF5EB;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500;letter-spacing:-.03em">6.9</div></div><div class="serif" style="font-size:26px;line-height:1.05">Getting there</div></div>
+              <div style="font-size:13px;color:#5E4E57">Work on: Technical depth</div>
             </div>
           </div>
           <h3 style="margin:22px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em">Data Scientist</h3>
-          <div style="margin-top:4px;font-size:14px;color:#6A675F">Junior</div>
+          <div style="margin-top:4px;font-size:14px;color:#5E4E57">Junior</div>
         </article>
       </sc-if>
     </div>
@@ -324,32 +324,32 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
         <div class="step" data-reveal="">
           <div class="crumb" style="color:var(--accent)">Step 1</div>
           <h3 class="h3">Pick a role and a level.</h3>
-          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#6A675F">Frontend Engineer, Product Manager, Data Scientist and more, at Junior, Mid-Level or Senior. The questions follow.</p>
+          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#5E4E57">Frontend Engineer, Product Manager, Data Scientist and more, at Junior, Mid-Level or Senior. The questions follow.</p>
         </div>
         <div class="step" data-reveal="">
           <div class="crumb" style="color:var(--accent)">Step 2</div>
           <h3 class="h3">Answer one question at a time.</h3>
-          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#6A675F">A progress bar, a 3,000 character limit and a skip button if you get stuck. Answer like it counts.</p>
+          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#5E4E57">A progress bar, a 3,000 character limit and a skip button if you get stuck. Answer like it counts.</p>
         </div>
         <div class="step" data-reveal="">
           <div class="crumb" style="color:var(--accent)">Step 3</div>
           <h3 class="h3">Read what worked, and what to change.</h3>
-          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#6A675F">Every answer gets a score, strengths, areas to improve and a suggested approach before you move on.</p>
+          <p style="margin:0;max-width:420px;font-size:17px;line-height:1.5;color:#5E4E57">Every answer gets a score, strengths, areas to improve and a suggested approach before you move on.</p>
         </div>
       </div>
 
       <div style="position:sticky;top:96px;--tint: {{tint}}">
-        <div style="border-radius:18px;border:1px solid rgba(27,29,34,.12);background:#FBF9F4;box-shadow:0 40px 80px -36px rgba(0,0,0,.3);overflow:hidden">
-          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(27,29,34,.12);background:#E9E4D8">
-            <div aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(27,29,34,.22)"></span></div>
-            <div style="flex:1;max-width:320px;padding:6px 12px;border-radius:999px;background:#FBF9F4;font-size:12px;color:#6A675F">localhost:8000/interview/12</div>
+        <div style="border-radius:18px;border:1px solid rgba(43,31,40,.12);background:#FCF5EB;box-shadow:0 40px 80px -36px rgba(0,0,0,.3);overflow:hidden">
+          <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(43,31,40,.12);background:rgba(122,76,96,.09)">
+            <div aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(43,31,40,.22)"></span></div>
+            <div style="flex:1;max-width:320px;padding:6px 12px;border-radius:999px;background:#FCF5EB;font-size:12px;color:#5E4E57">localhost:8000/interview/12</div>
           </div>
           <div style="padding:28px">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="crumb">{{ roleLabel }} · Question 3 of 8</span><span style="font-size:12px;padding:5px 12px;border-radius:999px;background:var(--tint);color:#F3EFE6">{{ category }}</span></div>
-            <div style="margin-top:10px;height:4px;border-radius:2px;background:rgba(27,29,34,.12)"><div style="width:37.5%;height:4px;border-radius:2px;background:var(--tint)"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="crumb">{{ roleLabel }} · Question 3 of 8</span><span style="font-size:12px;padding:5px 12px;border-radius:999px;background:var(--tint);color:#FCF5EB">{{ category }}</span></div>
+            <div style="margin-top:10px;height:4px;border-radius:2px;background:rgba(43,31,40,.12)"><div style="width:37.5%;height:4px;border-radius:2px;background:var(--tint)"></div></div>
             <div style="margin-top:22px;font-size:24px;line-height:1.22;letter-spacing:-.02em;font-weight:500;min-height:88px">{{ question }}</div>
-            <div style="margin-top:20px;border-top:1px solid rgba(27,29,34,.12);padding-top:20px;display:flex;align-items:center;gap:20px">
-              <div style="flex:none;width:92px;height:92px;border-radius:50%;background: conic-gradient(var(--tint) {{ringDeg}}deg, rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:72px;height:72px;border-radius:50%;background:#FBF9F4;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500;letter-spacing:-.03em">{{ score }}</div></div>
+            <div style="margin-top:20px;border-top:1px solid rgba(43,31,40,.12);padding-top:20px;display:flex;align-items:center;gap:20px">
+              <div style="flex:none;width:92px;height:92px;border-radius:50%;background: conic-gradient(var(--tint) {{ringDeg}}deg, rgba(43,31,40,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:72px;height:72px;border-radius:50%;background:#FCF5EB;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500;letter-spacing:-.03em">{{ score }}</div></div>
               <div style="display:grid;gap:10px;font-size:14px;line-height:1.4">
                 <div><span class="crumb" style="color:var(--tint)">Strength</span><div>{{ strength }}</div></div>
                 <div><span class="crumb" style="color:var(--tint)">Improve</span><div>{{ improve }}</div></div>
@@ -357,9 +357,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
             </div>
           </div>
         </div>
-        <div role="group" aria-label="Role tint" style="margin:-26px auto 0;position:relative;width:max-content;max-width:100%;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:6px;border-radius:999px;background:rgba(243,239,230,.9);backdrop-filter:blur(10px);border:1px solid rgba(27,29,34,.12);box-shadow:0 12px 30px -12px rgba(0,0,0,.3)">
+        <div role="group" aria-label="Role tint" style="margin:-26px auto 0;position:relative;width:max-content;max-width:100%;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:6px;border-radius:999px;background:rgba(219,207,209,.9);backdrop-filter:blur(10px);border:1px solid rgba(43,31,40,.12);box-shadow:0 12px 30px -12px rgba(0,0,0,.3)">
           <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
-            <button class="chip {{ r.on }}" style="display:inline-flex;align-items:center;gap:8px;border-color:transparent" sc-camel-on-click="{{ r.pick }}"><span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background: {{ r.color }};border:1px solid rgba(27,29,34,.2)"></span>{{ r.name }}</button>
+            <button class="chip {{ r.on }}" style="display:inline-flex;align-items:center;gap:8px;border-color:transparent" sc-camel-on-click="{{ r.pick }}"><span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background: {{ r.color }};border:1px solid rgba(43,31,40,.2)"></span>{{ r.name }}</button>
           </sc-for>
         </div>
       </div>
@@ -368,36 +368,36 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </section>
 
 <!-- FIGURES -->
-<section id="figures" style="padding:130px clamp(20px,5vw,72px);background:#E9E4D8">
+<section id="figures" style="padding:130px clamp(20px,5vw,72px);background:rgba(122,76,96,.09)">
   <div style="max-width:1280px;margin:0 auto">
     <div class="crumb" data-reveal="">Rate My Interview / 06</div>
     <h2 class="h2" style="margin-top:16px;max-width:820px" data-reveal="">Three layers, <span class="serif">pulled apart.</span></h2>
-    <p style="margin:20px 0 0;max-width:520px;font-size:17px;line-height:1.5;color:#6A675F" data-reveal="">Scroll and each stage of a session lifts into its layers, then settles back together.</p>
+    <p style="margin:20px 0 0;max-width:520px;font-size:17px;line-height:1.5;color:#5E4E57" data-reveal="">Scroll and each stage of a session lifts into its layers, then settles back together.</p>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="slab"><polygon points="150,30 280,95 150,160 20,95" fill="#F3EFE6" stroke="#1B1D22" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="20,95 150,160 150,172 20,107" fill="#D8D2C4" stroke="#1B1D22" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="150,160 280,95 280,107 150,172" fill="#C9C2B2" stroke="#1B1D22" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon></g></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="slab"><polygon points="150,30 280,95 150,160 20,95" fill="#F6E9DA" stroke="#2B1F28" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="20,95 150,160 150,172 20,107" fill="#E3D3CC" stroke="#2B1F28" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="150,160 280,95 280,107 150,172" fill="#D5C3BE" stroke="#2B1F28" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"></polygon></g></defs></svg>
 
     <div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px">
       <figure class="fig" style="margin:0" data-reveal="">
         <svg sc-camel-view-box="0 0 300 330" role="img" aria-label="Exploded view of a resume analysis: page, skills and gaps layers" style="width:100%;height:auto;display:block">
-          <g class="ly" data-i="0"><use href="#slab"></use><g stroke="#3A4BFF" stroke-width="2" stroke-linecap="round" fill="none"><path d="M100 88l56 28"></path><path d="M112 82l56 28"></path><path d="M124 76l56 28"></path></g></g>
-          <g class="ly" data-i="1"><use href="#slab"></use><g fill="#3A4BFF"><ellipse cx="120" cy="95" rx="11" ry="5.5"></ellipse><ellipse cx="150" cy="95" rx="11" ry="5.5"></ellipse><ellipse cx="180" cy="95" rx="11" ry="5.5"></ellipse></g></g>
-          <g class="ly" data-i="2"><use href="#slab"></use><g fill="none" stroke="#3A4BFF" stroke-width="1.6" stroke-dasharray="4 3"><ellipse cx="135" cy="88" rx="13" ry="6.5"></ellipse><ellipse cx="172" cy="104" rx="13" ry="6.5"></ellipse></g></g>
+          <g class="ly" data-i="0"><use href="#slab"></use><g stroke="#7A4C60" stroke-width="2" stroke-linecap="round" fill="none"><path d="M100 88l56 28"></path><path d="M112 82l56 28"></path><path d="M124 76l56 28"></path></g></g>
+          <g class="ly" data-i="1"><use href="#slab"></use><g fill="#7A4C60"><ellipse cx="120" cy="95" rx="11" ry="5.5"></ellipse><ellipse cx="150" cy="95" rx="11" ry="5.5"></ellipse><ellipse cx="180" cy="95" rx="11" ry="5.5"></ellipse></g></g>
+          <g class="ly" data-i="2"><use href="#slab"></use><g fill="none" stroke="#7A4C60" stroke-width="1.6" stroke-dasharray="4 3"><ellipse cx="135" cy="88" rx="13" ry="6.5"></ellipse><ellipse cx="172" cy="104" rx="13" ry="6.5"></ellipse></g></g>
         </svg>
         <figcaption style="margin-top:6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-size:20px;font-weight:500;letter-spacing:-.015em">The resume, analysed</span><span class="crumb">Page · Skills · Gaps</span></figcaption>
       </figure>
       <figure class="fig" style="margin:0" data-reveal="">
         <svg sc-camel-view-box="0 0 300 330" role="img" aria-label="Exploded view of a question set: role, eight questions and categories layers" style="width:100%;height:auto;display:block">
-          <g class="ly" data-i="0"><use href="#slab"></use><ellipse cx="150" cy="95" rx="44" ry="22" fill="none" stroke="#3A4BFF" stroke-width="2"></ellipse><ellipse cx="150" cy="95" rx="5" ry="2.5" fill="#3A4BFF"></ellipse></g>
-          <g class="ly" data-i="1"><use href="#slab"></use><g fill="#3A4BFF"><ellipse cx="126" cy="72" rx="5" ry="2.5"></ellipse><ellipse cx="142" cy="80" rx="5" ry="2.5"></ellipse><ellipse cx="158" cy="88" rx="5" ry="2.5"></ellipse><ellipse cx="174" cy="96" rx="5" ry="2.5"></ellipse><ellipse cx="110" cy="80" rx="5" ry="2.5"></ellipse><ellipse cx="126" cy="88" rx="5" ry="2.5"></ellipse><ellipse cx="142" cy="96" rx="5" ry="2.5"></ellipse><ellipse cx="158" cy="104" rx="5" ry="2.5"></ellipse></g></g>
-          <g class="ly" data-i="2"><use href="#slab"></use><g stroke="#3A4BFF" stroke-width="5" stroke-linecap="round" fill="none"><path d="M104 96l40 20"></path><path d="M118 88l28 14" stroke-opacity=".55"></path><path d="M134 80l52 26" stroke-opacity=".3"></path></g></g>
+          <g class="ly" data-i="0"><use href="#slab"></use><ellipse cx="150" cy="95" rx="44" ry="22" fill="none" stroke="#7A4C60" stroke-width="2"></ellipse><ellipse cx="150" cy="95" rx="5" ry="2.5" fill="#7A4C60"></ellipse></g>
+          <g class="ly" data-i="1"><use href="#slab"></use><g fill="#7A4C60"><ellipse cx="126" cy="72" rx="5" ry="2.5"></ellipse><ellipse cx="142" cy="80" rx="5" ry="2.5"></ellipse><ellipse cx="158" cy="88" rx="5" ry="2.5"></ellipse><ellipse cx="174" cy="96" rx="5" ry="2.5"></ellipse><ellipse cx="110" cy="80" rx="5" ry="2.5"></ellipse><ellipse cx="126" cy="88" rx="5" ry="2.5"></ellipse><ellipse cx="142" cy="96" rx="5" ry="2.5"></ellipse><ellipse cx="158" cy="104" rx="5" ry="2.5"></ellipse></g></g>
+          <g class="ly" data-i="2"><use href="#slab"></use><g stroke="#7A4C60" stroke-width="5" stroke-linecap="round" fill="none"><path d="M104 96l40 20"></path><path d="M118 88l28 14" stroke-opacity=".55"></path><path d="M134 80l52 26" stroke-opacity=".3"></path></g></g>
         </svg>
         <figcaption style="margin-top:6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-size:20px;font-weight:500;letter-spacing:-.015em">Eight questions, tailored</span><span class="crumb">Role · Questions · Types</span></figcaption>
       </figure>
       <figure class="fig" style="margin:0" data-reveal="">
         <svg sc-camel-view-box="0 0 300 330" role="img" aria-label="Exploded view of feedback: answer, score and next step layers" style="width:100%;height:auto;display:block">
-          <g class="ly" data-i="0"><use href="#slab"></use><g stroke="#3A4BFF" stroke-width="2" stroke-linecap="round" fill="none"><path d="M96 92l60 30"></path><path d="M108 86l60 30"></path><path d="M120 80l36 18"></path></g></g>
-          <g class="ly" data-i="1"><use href="#slab"></use><ellipse cx="150" cy="95" rx="40" ry="20" fill="none" stroke="#1B1D22" stroke-opacity=".15" stroke-width="7"></ellipse><path d="M110 95a40 20 0 1 1 72 12" fill="none" stroke="#3A4BFF" stroke-width="7" stroke-linecap="round"></path></g>
-          <g class="ly" data-i="2"><use href="#slab"></use><path d="M118 100l30-15 14 7-30 15z" fill="#3A4BFF"></path><path d="M148 85l22-11 4 14z" fill="#3A4BFF"></path></g>
+          <g class="ly" data-i="0"><use href="#slab"></use><g stroke="#7A4C60" stroke-width="2" stroke-linecap="round" fill="none"><path d="M96 92l60 30"></path><path d="M108 86l60 30"></path><path d="M120 80l36 18"></path></g></g>
+          <g class="ly" data-i="1"><use href="#slab"></use><ellipse cx="150" cy="95" rx="40" ry="20" fill="none" stroke="#2B1F28" stroke-opacity=".15" stroke-width="7"></ellipse><path d="M110 95a40 20 0 1 1 72 12" fill="none" stroke="#7A4C60" stroke-width="7" stroke-linecap="round"></path></g>
+          <g class="ly" data-i="2"><use href="#slab"></use><path d="M118 100l30-15 14 7-30 15z" fill="#7A4C60"></path><path d="M148 85l22-11 4 14z" fill="#7A4C60"></path></g>
         </svg>
         <figcaption style="margin-top:6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-size:20px;font-weight:500;letter-spacing:-.015em">The answer, scored</span><span class="crumb">Answer · Score · Next</span></figcaption>
       </figure>
@@ -410,24 +410,24 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
   <div style="max-width:1280px;margin:0 auto">
     <div class="crumb" data-reveal="">Rate My Interview / 07</div>
     <h2 class="h2" style="margin-top:16px;max-width:820px" data-reveal="">Run it <span class="serif">your way.</span></h2>
-    <p style="margin:20px 0 0;max-width:520px;font-size:17px;line-height:1.5;color:#6A675F" data-reveal="">It is a local web app, so there is nothing to subscribe to. Install Ollama, pull llama3.2 and go.</p>
+    <p style="margin:20px 0 0;max-width:520px;font-size:17px;line-height:1.5;color:#5E4E57" data-reveal="">It is a local web app, so there is nothing to subscribe to. Install Ollama, pull llama3.2 and go.</p>
     <div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;align-items:stretch" data-reveal="">
       <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:18px">
         <div class="crumb">Local</div>
         <div class="h3">Free</div>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#6A675F">Python, FastAPI and SQLite on your laptop, with Ollama doing the thinking.</p>
-        <code style="margin-top:auto;display:block;padding:14px;border-radius:12px;background:#E9E4D8;font-size:13px;line-height:1.5;overflow-x:auto">pip install -r requirements.txt<br>uvicorn app.main:app --reload</code>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#5E4E57">Python, FastAPI and SQLite on your laptop, with Ollama doing the thinking.</p>
+        <code style="margin-top:auto;display:block;padding:14px;border-radius:12px;background:rgba(122,76,96,.09);font-size:13px;line-height:1.5;overflow-x:auto">pip install -r requirements.txt<br>uvicorn app.main:app --reload</code>
       </div>
-      <div style="padding:32px;display:flex;flex-direction:column;gap:18px;border-radius:20px;background:var(--ink);color:#F3EFE6">
-        <div class="crumb" style="color:#C9C5BA">Docker</div>
+      <div style="padding:32px;display:flex;flex-direction:column;gap:18px;border-radius:20px;background:var(--ink);color:#FCF5EB">
+        <div class="crumb" style="color:#D8C9C4">Docker</div>
         <div class="h3">Free</div>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#C9C5BA">The app and an Ollama container, started together with one command.</p>
-        <code style="margin-top:auto;display:block;padding:14px;border-radius:12px;background:rgba(243,239,230,.1);font-size:13px;line-height:1.5;overflow-x:auto">docker-compose up --build<br>docker compose exec ollama ollama pull llama3.2</code>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#D8C9C4">The app and an Ollama container, started together with one command.</p>
+        <code style="margin-top:auto;display:block;padding:14px;border-radius:12px;background:rgba(219,207,209,.1);font-size:13px;line-height:1.5;overflow-x:auto">docker-compose up --build<br>docker compose exec ollama ollama pull llama3.2</code>
       </div>
       <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:18px">
         <div class="crumb">Hosted</div>
         <div class="h3">[YOUR PRICE]</div>
-        <p style="margin:0;font-size:15px;line-height:1.5;color:#6A675F">Accounts, multiple resumes and PDF export are on the roadmap. Not built yet.</p>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#5E4E57">Accounts, multiple resumes and PDF export are on the roadmap. Not built yet.</p>
         <a class="btn btn-ghost" style="margin-top:auto" href="#top">Join the waitlist</a>
       </div>
     </div>
@@ -435,7 +435,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </section>
 
 <!-- FOOTER -->
-<footer style="border-top:1px solid rgba(27,29,34,.12);padding:40px clamp(20px,5vw,72px)">
+<footer style="border-top:1px solid rgba(43,31,40,.12);padding:40px clamp(20px,5vw,72px)">
   <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center">
     <div style="font-weight:600;letter-spacing:-.01em">Rate My Interview</div>
     <div class="crumb">FastAPI · SQLite · Ollama llama3.2 · MIT</div>
@@ -444,16 +444,16 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </footer>
 
 <!-- pause pill -->
-<button sc-camel-on-click="{{ togglePause }}" aria-pressed="{{ pausedAttr }}" style="position:fixed;right:20px;bottom:20px;z-index:80;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:rgba(243,239,230,.9);backdrop-filter:blur(10px);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px">
+<button sc-camel-on-click="{{ togglePause }}" aria-pressed="{{ pausedAttr }}" style="position:fixed;right:20px;bottom:20px;z-index:80;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:rgba(219,207,209,.9);backdrop-filter:blur(10px);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px">
   <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></span>{{ pauseLabel }}
 </button>
 
 <!-- command palette -->
 <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
   <div sc-camel-on-key-down="{{ palKey }}" style="position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px">
-    <div sc-camel-on-click="{{ closePalette }}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(27,29,34,.4);backdrop-filter:blur(3px)"></div>
-    <div role="dialog" aria-modal="true" aria-label="Quick actions" style="position:relative;width:min(560px,100%);border-radius:18px;background:#FBF9F4;border:1px solid rgba(27,29,34,.12);box-shadow:0 40px 90px -20px rgba(0,0,0,.5);overflow:hidden">
-      <div style="padding:14px 16px;border-bottom:1px solid rgba(27,29,34,.12)">
+    <div sc-camel-on-click="{{ closePalette }}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(43,31,40,.4);backdrop-filter:blur(3px)"></div>
+    <div role="dialog" aria-modal="true" aria-label="Quick actions" style="position:relative;width:min(560px,100%);border-radius:18px;background:#FCF5EB;border:1px solid rgba(43,31,40,.12);box-shadow:0 40px 90px -20px rgba(0,0,0,.5);overflow:hidden">
+      <div style="padding:14px 16px;border-bottom:1px solid rgba(43,31,40,.12)">
         <label for="pal-input" class="crumb" style="display:block;margin-bottom:6px">Quick actions</label>
         <input id="pal-input" type="text" value="{{ query }}" sc-camel-on-input="{{ setQuery }}" placeholder="Type a command..." autocomplete="off" style="width:100%;border:0;background:transparent;font-size:18px;padding:4px 0;outline:none">
       </div>
@@ -461,20 +461,20 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
         <sc-for list="{{ actions }}" as="a" hint-placeholder-count="4">
           <button class="pal-row" sc-camel-on-click="{{ a.run }}"><span>{{ a.label }}</span><span class="crumb">{{ a.hint }}</span></button>
         </sc-for>
-        <sc-if value="{{ noActions }}" hint-placeholder-val="{{ false }}"><div style="padding:14px;font-size:14px;color:#6A675F">No matching action.</div></sc-if>
+        <sc-if value="{{ noActions }}" hint-placeholder-val="{{ false }}"><div style="padding:14px;font-size:14px;color:#5E4E57">No matching action.</div></sc-if>
       </div>
-      <div style="padding:10px 16px;border-top:1px solid rgba(27,29,34,.12);font-size:12px;color:#6A675F">Esc to close</div>
+      <div style="padding:10px 16px;border-top:1px solid rgba(43,31,40,.12);font-size:12px;color:#5E4E57">Esc to close</div>
     </div>
   </div>
 </sc-if>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#3A4BFF&quot;,&quot;options&quot;:[&quot;#3A4BFF&quot;,&quot;#B4472A&quot;,&quot;#0B7A6B&quot;,&quot;#6B3FA0&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:9400}}">
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#7A4C60&quot;,&quot;options&quot;:[&quot;#7A4C60&quot;,&quot;#B4472A&quot;,&quot;#0B7A6B&quot;,&quot;#6B3FA0&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:9400}}">
 class Component extends DCLogic {
   renderVals() {
     const s = this.state || {};
-    const accent = this.props.accent ?? '#3A4BFF';
+    const accent = this.props.accent ?? '#7A4C60';
     const role = s.role ?? 'fe';
     const sen = s.sen ?? 'mid';
     const hrole = s.hrole ?? 'fe';
@@ -485,7 +485,7 @@ class Component extends DCLogic {
     const query = s.query ?? '';
     const paused = !!s.paused;
     const roleData = {
-      fe: { name: 'Frontend', label: 'Frontend Engineer', color: '#3A4BFF', category: 'Technical', question: 'A page re-renders on every keystroke. How do you find out why?', score: '7.4', deg: 266, strength: 'Named a profiler before guessing at fixes.', improve: 'Quantify the win. Say how much faster it got.' },
+      fe: { name: 'Frontend', label: 'Frontend Engineer', color: '#7A4C60', category: 'Technical', question: 'A page re-renders on every keystroke. How do you find out why?', score: '7.4', deg: 266, strength: 'Named a profiler before guessing at fixes.', improve: 'Quantify the win. Say how much faster it got.' },
       pm: { name: 'Product', label: 'Product Manager', color: '#B4472A', category: 'Behavioral', question: 'Tell me about a feature you chose not to build, and how you decided.', score: '8.1', deg: 292, strength: 'A clear trade-off with a named stakeholder.', improve: 'Lead with the outcome, then the reasoning.' },
       ds: { name: 'Data', label: 'Data Scientist', color: '#0B7A6B', category: 'Technical', question: 'Your model drops six AUC points in production. What do you check first?', score: '6.9', deg: 248, strength: 'Spotted data drift as a likely cause.', improve: 'Cover monitoring, not just diagnosis.' },
       be: { name: 'Backend', label: 'Backend Engineer', color: '#6B3FA0', category: 'Technical', question: 'A queue consumer keeps falling behind. How do you find the bottleneck?', score: '7.8', deg: 281, strength: 'Separated producer rate from consumer latency.', improve: 'Mention back-pressure and retries.' },
@@ -555,7 +555,7 @@ class Component extends DCLogic {
     const reduced = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const mobile = () => W.innerWidth < 768;
     const paused = () => D.body.classList.contains('motion-paused');
-    const accent = () => (getComputedStyle(el('root')).getPropertyValue('--accent') || '#3A4BFF').trim();
+    const accent = () => (getComputedStyle(el('root')).getPropertyValue('--accent') || '#7A4C60').trim();
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
@@ -647,11 +647,17 @@ class Component extends DCLogic {
         const q = P[i]; if (q.g !== cg) { cg = q.g; c.fillStyle = gcol[cg]; } const s = ss((p - starts[q.g]) / 0.42);
         const k = drift * (1 - s * 0.92);
         const x0 = q.bx + Math.sin(t * q.sp + q.ph) * q.amp * k, y0 = q.by + Math.cos(t * q.sp * 0.8 + q.ph) * q.amp * k;
-        c.fillRect(x0 + (q.tx - q.bx - 0) * 0 + (q.tx - x0) * s, y0 + (q.ty - y0) * s, q.sz * (1 - s * 0.25), q.sz * (1 - s * 0.25));
+        const px = x0 + (q.tx - x0) * s, py = y0 + (q.ty - y0) * s;
+        c.fillRect(px, py, q.sz * (1 - s * 0.25), q.sz * (1 - s * 0.25));
+        if (i % 22 === 0) { /* a few particles twinkle rose */
+          c.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 1.3 + q.ph)); c.fillStyle = '#C98BA3';
+          c.beginPath(); c.arc(px + q.sz / 2, py + q.sz / 2, 1.9 + q.sz, 0, 6.283); c.fill();
+          c.fillStyle = gcol[cg]; c.globalAlpha = 0.8;
+        }
       }
       const pa = ss(p / 0.35) * 0.08;
       if (pa > 0.002 && hero.sc) {
-        const X = hero.cx, Y = hero.cy, K = hero.sc; c.globalAlpha = pa; c.fillStyle = '#1B1D22';
+        const X = hero.cx, Y = hero.cy, K = hero.sc; c.globalAlpha = pa; c.fillStyle = '#2B1F28';
         c.beginPath(); (hero.polys || []).forEach((pl) => { pl.forEach((p, n) => { n ? c.lineTo(X + p[0] * K, Y + p[1] * K) : c.moveTo(X + p[0] * K, Y + p[1] * K); }); c.closePath(); }); c.fill();
       }
       c.globalAlpha = 1;
@@ -731,7 +737,7 @@ class Component extends DCLogic {
         const c = el('ch' + i), pn = el('pn' + i), cl = el('cl' + i), cf = el('cf' + i);
         if (c) { c.style.opacity = on ? 1 : 0; c.style.transform = on ? 'none' : 'translateY(' + (i < ch ? -14 : 14) + 'px)'; c.style.transition = (reduced || paused()) ? 'none' : 'opacity .5s, transform .5s'; }
         if (pn) { pn.style.opacity = on ? 1 : 0; pn.style.transition = (reduced || paused()) ? 'none' : 'opacity .5s'; }
-        if (cl) cl.style.color = on ? '#1B1D22' : '';
+        if (cl) cl.style.color = on ? '#2B1F28' : '';
         if (cf) cf.style.width = (clamp(sp * 3 - i, 0, 1) * 100).toFixed(1) + '%';
       }
 
@@ -791,18 +797,18 @@ class Component extends DCLogic {
 <style>
 #live{position:absolute;left:0;right:0;top:690px;pointer-events:none;z-index:2}
 #live .in{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
-#live .box{max-width:620px;padding:18px 22px;border:1px solid rgba(27,29,34,.12);border-radius:20px;background:rgba(243,239,230,.8);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .9s .5s cubic-bezier(.2,.7,.2,1),transform .9s .5s cubic-bezier(.2,.7,.2,1)}
+#live .box{max-width:620px;padding:18px 22px;border:1px solid rgba(43,31,40,.12);border-radius:20px;background:rgba(219,207,209,.8);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .9s .5s cubic-bezier(.2,.7,.2,1),transform .9s .5s cubic-bezier(.2,.7,.2,1)}
 #live.on .box{opacity:1;transform:none}
 #live .top{display:flex;align-items:center;gap:8px}
 #live .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lv 1.4s ease-in-out infinite}
 @keyframes lv{50%{opacity:.25;transform:scale(.7)}}
 body.motion-paused #live .dot{animation:none}
 #live .q{margin:12px 0 0;font-size:16px;font-weight:500;line-height:1.35;min-height:22px}
-#live .a{margin:8px 0 0;font-size:20px;line-height:1.25;color:#6A675F;min-height:50px}
+#live .a{margin:8px 0 0;font-size:20px;line-height:1.25;color:#5E4E57;min-height:50px}
 #live .fb{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:30px;opacity:0;transition:opacity .5s}
 #live .fb.show{opacity:1}
-#live .sc{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#F3EFE6;white-space:nowrap}
-#live .tip{font-size:13px;color:#6A675F}
+#live .sc{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#FCF5EB;white-space:nowrap}
+#live .tip{font-size:13px;color:#5E4E57}
 @media (max-width:900px),(max-height:880px){#live{display:none}}
 </style>
 <script>
@@ -837,4 +843,3 @@ body.motion-paused #live .dot{animation:none}
   if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 </script>
-</body></html>
