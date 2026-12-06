@@ -16,6 +16,7 @@ An AI-powered interview preparation app that analyzes your resume, generates tai
 - Auto-generated interview questions based on your resume
 - Real-time answer evaluation with detailed feedback
 - Score ring and per-category breakdown on the results page
+- History page listing past interviews and scores
 
 ---
 
@@ -163,6 +164,7 @@ Results — Score & Feedback
 | POST | `/interview/{id}/answer/{n}` | Submit an answer |
 | POST | `/interview/{id}/finalize` | End interview early |
 | GET | `/results/{id}` | Results page |
+| GET | `/history` | List of past interviews and scores |
 
 ---
 
@@ -172,7 +174,7 @@ Results — Score & Feedback
 - [x] Ollama resume analysis
 - [x] Interview question generation
 - [x] Answer evaluation and scoring
-- [ ] History / progress dashboard
+- [x] History page
 - [ ] User authentication
 - [ ] Support for multiple resume uploads
 - [ ] Export feedback as PDF
