@@ -110,6 +110,12 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 docker-compose up --build
 ```
 
+On first run, pull the model into the Ollama container:
+
+```bash
+docker compose exec ollama ollama pull llama3.2
+```
+
 The app will be available at [http://localhost:8000](http://localhost:8000).
 
 ---

@@ -7,9 +7,9 @@ services:
       - "8000:8000"
     volumes:
       - ./uploads:/app/uploads
-      - ./interview.db:/app/interview.db
+      - app_db:/app/data
     environment:
-      - DATABASE_URL=sqlite:///./interview.db
+      - DATABASE_URL=sqlite:///./data/interview.db
       - UPLOAD_DIR=uploads/
       - OLLAMA_HOST=http://ollama:11434
     depends_on:
@@ -26,3 +26,4 @@ services:
 
 volumes:
   ollama_data:
+  app_db:
