@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.requests import Request
@@ -40,24 +40,35 @@ def landing():
     return FileResponse("static/landing/index.html")
 
 
+@app.get("/login")
+def login_page():
+    return FileResponse("static/pages/login.html")
+
+
+@app.get("/setup")
+def setup_page():
+    return FileResponse("static/pages/setup.html")
+
+
+# old URLs from the previous design
 @app.get("/start")
-def home(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+def start_redirect():
+    return RedirectResponse("/login")
 
 
 @app.get("/upload")
-def upload_page(request: Request, role: str = "", seniority: str = ""):
-    return templates.TemplateResponse("upload.html", {"request": request, "role": role, "seniority": seniority})
+def upload_redirect():
+    return RedirectResponse("/setup")
 
 
 @app.get("/interview/{interview_id}")
-def interview_page(request: Request, interview_id: int):
-    return templates.TemplateResponse("interview.html", {"request": request, "interview_id": interview_id})
+def interview_page(interview_id: int):
+    return FileResponse("static/pages/interview.html")
 
 
 @app.get("/results/{interview_id}")
-def results_page(request: Request, interview_id: int):
-    return templates.TemplateResponse("results.html", {"request": request, "interview_id": interview_id})
+def results_page(interview_id: int):
+    return FileResponse("static/pages/results.html")
 
 
 @app.get("/history")

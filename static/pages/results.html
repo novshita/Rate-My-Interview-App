@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Your results</title>
+<script src="/static/landing/react.js"></script><script src="/static/landing/react-dom.js"></script><script src="/static/landing/runtime.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="2200"></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/static/landing/dmsans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/landing/instrument-serif-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3EFE6;color:#1B1D22;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6A675F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:#3A4BFF;border:1px solid #3A4BFF;color:#F3EFE6;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1B1D22;border-color:#1B1D22}
+.btn-ghost{background:transparent;color:#1B1D22;border-color:rgba(27,29,34,.3)}
+.btn-ghost:hover{background:#1B1D22;color:#F3EFE6}
+.card{border:1px solid rgba(27,29,34,.14);border-radius:24px;background:rgba(255,255,255,.5)}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.04em;border:1px solid rgba(27,29,34,.2)}
+.row{display:flex;align-items:flex-start;gap:16px;width:100%;padding:22px clamp(18px,3vw,32px);border:0;background:transparent;text-align:left;cursor:pointer;border-radius:24px}
+.row:hover{background:rgba(27,29,34,.03)}
+a:focus-visible,button:focus-visible{outline:2px solid #3A4BFF;outline-offset:2px}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:2200px;background:radial-gradient(circle at 88% -6%,rgba(58,75,255,.18),rgba(58,75,255,0) 45%),#F3EFE6" data-canvas-width="1440" data-canvas-height="2200" data-document-role="page" data-label="Results">
+  <div style="position:relative;max-width:880px;margin:0 auto;padding:28px clamp(20px,5vw,32px) 120px">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <a href="/" style="display:flex;align-items:center;gap:10px;color:#1B1D22;text-decoration:none;font-weight:600;letter-spacing:-.01em">
+        <svg width="30" height="30" sc-camel-view-box="8 14 104 102" aria-hidden="true"><path d="M24 20H70A10 10 0 0 1 80 30V56A10 10 0 0 1 70 66H44L28 80V66H24A10 10 0 0 1 14 56V30A10 10 0 0 1 24 20Z" fill="#1B1D22"></path><circle cx="32" cy="43" r="4.5" fill="#F3EFE6"></circle><circle cx="47" cy="43" r="4.5" fill="#F3EFE6"></circle><circle cx="62" cy="43" r="4.5" fill="#F3EFE6"></circle><path d="M58 52H96A10 10 0 0 1 106 62V86A10 10 0 0 1 96 96H94V110L78 96H58A10 10 0 0 1 48 86V62A10 10 0 0 1 58 52Z" fill="#3A4BFF" stroke="#F3EFE6" stroke-width="4"></path><path d="M62 74L72 83L90 65" fill="none" stroke="#F3EFE6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        Rate My Interview
+      </a>
+      <span class="pill">{{ roleLine }}</span>
+    </header>
+
+    <div style="margin-top:56px;text-align:center">
+      <div class="crumb">Interview complete</div>
+      <h1 style="margin:14px 0 0;font-size:clamp(48px,6vw,84px);line-height:.95;letter-spacing:-.035em;font-weight:500">Your <span class="serif">results.</span></h1>
+      <p style="margin:18px 0 0;font-size:18px;color:#6A675F">Here is your detailed feedback and scoring.</p>
+      <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:18px 0 0;font-size:16px;color:#3A4BFF;font-weight:500">{{ error }}</p></sc-if>
+    </div>
+
+    <section class="card" style="margin-top:48px;padding:clamp(24px,4vw,44px)">
+      <div style="display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,56px);flex-wrap:wrap">
+        <div role="img" aria-label="{{ ariaScore }}" style="flex:none;width:200px;height:200px;border-radius:50%;background:conic-gradient(#3A4BFF {{ ringDeg }}deg,rgba(27,29,34,.1) 0);display:flex;align-items:center;justify-content:center"><div style="width:158px;height:158px;border-radius:50%;background:#F3EFE6;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:60px;font-weight:500;letter-spacing:-.04em;line-height:1">{{ overall }}</span><span class="crumb" style="margin-top:6px">out of 10</span></div></div>
+        <div style="max-width:380px">
+          <div class="crumb">Overall score</div>
+          <div class="serif" style="font-size:clamp(48px,5.4vw,68px);line-height:1;margin-top:8px;color:#3A4BFF">{{ label }}</div>
+          <sc-if value="{{ hasCats }}" hint-placeholder-val="{{ true }}"><p style="margin:14px 0 0;font-size:17px;line-height:1.5">Strongest area: <strong style="font-weight:600">{{ bestName }}</strong> ({{ bestScore }}/10). Weakest: <strong style="font-weight:600">{{ worstName }}</strong> ({{ worstScore }}/10).</p></sc-if>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px">
+        <div style="padding:18px 20px;border-radius:16px;background:#E9E4D8"><div class="crumb">Questions</div><div style="margin-top:6px;font-size:32px;font-weight:500;letter-spacing:-.03em">{{ total }}</div></div>
+        <div style="padding:18px 20px;border-radius:16px;background:#E9E4D8"><div class="crumb">Answered</div><div style="margin-top:6px;font-size:32px;font-weight:500;letter-spacing:-.03em">{{ answered }}</div></div>
+        <div style="padding:18px 20px;border-radius:16px;background:#E9E4D8"><div class="crumb">Score</div><div style="margin-top:6px;font-size:32px;font-weight:500;letter-spacing:-.03em">{{ overall }}<span style="font-size:16px;color:#6A675F">/10</span></div></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px;padding:clamp(24px,4vw,40px)">
+      <div class="crumb">By category</div>
+      <div style="margin-top:22px;display:grid;gap:22px">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:17px;font-weight:500">{{ c.name }}</span><span style="font-size:17px;font-weight:500">{{ c.score }}<span style="font-size:13px;color:#6A675F">/10</span></span></div>
+            <div style="margin-top:10px;height:10px;border-radius:5px;background:rgba(27,29,34,.1)"><div style="height:10px;border-radius:5px;background: {{ c.fill }};width: {{ c.w }}"></div></div>
+            <div style="margin-top:6px;font-size:13px;color:#6A675F">{{ c.note }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div class="crumb" style="margin-top:56px">Question-by-question breakdown</div>
+    <div style="margin-top:16px;display:grid;gap:12px">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+        <article class="card">
+          <button type="button" class="row" sc-camel-on-click="{{ it.toggle }}" aria-expanded="{{ it.openAttr }}">
+            <span style="flex:1;min-width:0">
+              <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="crumb">Question {{ it.n }}</span><span class="pill">{{ it.cat }}</span></span>
+              <span style="display:block;margin-top:10px;font-size:clamp(17px,2vw,20px);line-height:1.3;font-weight:500;letter-spacing:-.015em">{{ it.q }}</span>
+            </span>
+            <span style="flex:none;display:flex;align-items:center;gap:12px"><span style="font-size:20px;font-weight:500;color:#3A4BFF;letter-spacing:-.02em">{{ it.score }}<span style="font-size:13px;color:#6A675F">/10</span></span>
+              <svg width="18" height="18" sc-camel-view-box="0 0 18 18" aria-hidden="true" style="transform: {{ it.rot }}"><path d="M4 7l5 5 5-5" fill="none" stroke="#1B1D22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          </button>
+          <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 clamp(18px,3vw,32px) 28px">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;padding-top:20px;border-top:1px solid rgba(27,29,34,.14)">
+                <div><div class="crumb" style="color:#3A4BFF">What worked</div><p style="margin:8px 0 0;font-size:16px;line-height:1.5">{{ it.worked }}</p></div>
+                <div><div class="crumb">To improve</div><p style="margin:8px 0 0;font-size:16px;line-height:1.5">{{ it.improve }}</p></div>
+              </div>
+              <div style="margin-top:20px;padding:18px 20px;border-radius:14px;background:#E9E4D8"><div class="crumb">Suggested approach</div><p style="margin:8px 0 0;font-size:16px;line-height:1.55">{{ it.approach }}</p></div>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:48px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="btn" href="/setup">Practice again
+        <svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a class="btn btn-ghost" href="/">Back to home</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2200}}">
+class Component extends DCLogic {
+  componentDidMount() { this._boot(); }
+
+  async _boot() {
+    const id = location.pathname.split('/').pop();
+    try {
+      const r = await fetch('/feedback/' + id);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : 'Could not load your results.');
+      this.setState({ data: d });
+    } catch (e) { this.setState({ error: e.message }); }
+  }
+
+  renderVals() {
+    const s = this.state || {}, d = s.data;
+    const cap = (x) => (x || '').charAt(0).toUpperCase() + (x || '').slice(1);
+    const qs = d ? d.questions : [];
+    const open = s.open ?? 0;
+    const list = (a) => (a && a.length ? a.join('. ') + '.' : '');
+    const items = qs.map((q, i) => {
+      const f = q.feedback, answered = q.answer_text !== null;
+      return {
+        n: q.order_num, cat: cap(q.category) || 'General', q: q.question_text,
+        score: answered && q.score != null ? Number(q.score).toFixed(1) : '–',
+        worked: answered ? list(f && f.strengths) || '–' : 'You skipped this question.',
+        improve: answered ? list(f && f.improvements) || '–' : 'Try answering it next time, even briefly.',
+        approach: answered ? (f && f.suggestion) || '–' : '–',
+        open: open === i, openAttr: open === i ? 'true' : 'false', rot: open === i ? 'rotate(180deg)' : 'rotate(0deg)',
+        toggle: () => this.setState({ open: open === i ? -1 : i }),
+      };
+    });
+    const entries = d ? Object.entries(d.category_scores || {}).sort((a, b) => b[1] - a[1]) : [];
+    const count = {}; qs.forEach((q) => { if (q.answer_text !== null) count[q.category] = (count[q.category] || 0) + 1; });
+    const cats = entries.map(([name, sc], i) => ({
+      name: cap(name), score: String(sc), w: Math.max(0, Math.min(100, sc * 10)) + '%',
+      fill: entries.length > 1 && i === entries.length - 1 ? '#1B1D22' : '#3A4BFF',
+      note: i === 0 ? 'Strongest area' : entries.length > 1 && i === entries.length - 1 ? 'Weakest area' : (count[name] || 0) + (count[name] === 1 ? ' question' : ' questions'),
+    }));
+    const overall = d && d.overall_score != null ? Number(d.overall_score).toFixed(1) : '–';
+    const best = entries[0], worst = entries[entries.length - 1];
+    return {
+      roleLine: d ? [d.role, d.seniority].filter(Boolean).join(' · ') || 'Interview' : 'Interview',
+      overall, label: d && d.overall_score != null ? d.score_label + '.' : '…', ariaScore: 'Overall score ' + overall + ' out of 10',
+      ringDeg: d && d.overall_score != null ? Math.max(0, Math.min(360, d.overall_score * 36)) : 0,
+      total: qs.length, answered: qs.filter((q) => q.answer_text !== null).length,
+      hasCats: entries.length > 0, bestName: best ? cap(best[0]) : '', bestScore: best ? best[1] : '', worstName: worst ? cap(worst[0]) : '', worstScore: worst ? worst[1] : '',
+      cats, items, hasError: !!s.error, error: s.error || '',
+    };
+  }
+}
+</script>
+
+
+</body></html>
