@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Set up your interview</title>
+<script src="/static/landing/react.js"></script><script src="/static/landing/react-dom.js"></script><script src="/static/landing/runtime.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="1000"></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/static/landing/dmsans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/landing/instrument-serif-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3EFE6;color:#1B1D22;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6A675F}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:#3A4BFF;border:1px solid #3A4BFF;color:#F3EFE6;font-size:16px;font-weight:500;cursor:pointer}
+.btn:hover{background:#1B1D22;border-color:#1B1D22}
+.chip{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(27,29,34,.2);background:transparent;font-size:15px;cursor:pointer}
+.chip:hover{border-color:#1B1D22}
+.chip.on{background:#1B1D22;color:#F3EFE6;border-color:#1B1D22}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #3A4BFF;outline-offset:2px}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:1000px;background:radial-gradient(circle at 85% -10%,rgba(58,75,255,.2),rgba(58,75,255,0) 55%),#F3EFE6" data-canvas-width="1440" data-canvas-height="1000" data-document-role="page" data-label="Set up interview (after login)">
+  <header style="position:relative;padding:22px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:16px">
+    <a href="/" style="color:#1B1D22;text-decoration:none;font-weight:600;letter-spacing:-.01em">Rate My Interview</a>
+    <a href="/" style="color:#6A675F;text-decoration:none;font-size:14px;padding:12px 4px">Signed in · Log out</a>
+  </header>
+  <main style="position:relative;max-width:680px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 96px">
+    <div class="crumb">Step 1 of 2 · Set up</div>
+    <h1 style="margin:16px 0 0;font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.035em;font-weight:500">Set up your <span class="serif">interview.</span></h1>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.5;color:#6A675F">Pick the role you are aiming for and your level. Your resume shapes the eight questions.</p>
+
+    <div style="margin-top:36px;padding:28px;border-radius:20px;border:1px solid rgba(27,29,34,.14);background:rgba(27,29,34,.04)">
+      <div class="crumb" id="role-l">Role</div>
+      <div role="group" aria-labelledby="role-l" style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+          <button type="button" class="chip {{ r.on }}" sc-camel-on-click="{{ r.pick }}">{{ r.label }}</button>
+        </sc-for>
+      </div>
+
+      <div class="crumb" id="lvl-l" style="margin-top:24px">Level</div>
+      <div role="group" aria-labelledby="lvl-l" style="margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ levels }}" as="l" hint-placeholder-count="3">
+          <button type="button" class="chip {{ l.on }}" sc-camel-on-click="{{ l.pick }}">{{ l.label }}</button>
+        </sc-for>
+      </div>
+
+      <div class="crumb" style="margin-top:24px">Resume (PDF)</div>
+      <label for="resume-in" sc-camel-on-drag-over="{{ dragOver }}" sc-camel-on-drop="{{ dropFile }}" style="margin-top:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;text-align:center;border:1.5px dashed #3A4BFF;border-radius:16px;cursor:pointer;background:rgba(58,75,255,.06)">
+        <svg width="36" height="42" sc-camel-view-box="0 0 34 40" aria-hidden="true"><path d="M3 2h20l8 8v28H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M23 2v8h8" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M9 22h16M9 28h10" stroke="#3A4BFF" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span style="font-weight:500;font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis">{{ fileTitle }}</span>
+        <span style="font-size:14px;color:#6A675F">{{ fileSub }}</span>
+      </label>
+      <input id="resume-in" type="file" accept="application/pdf,.pdf" sc-camel-on-change="{{ pickFile }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+      <p style="margin:14px 0 0;font-size:13px;color:#6A675F">Analysis takes 10–15 seconds and runs on your machine.</p>
+
+      <button type="button" class="btn" style="margin-top:22px;width:100%">Start interview
+        <svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const role = s.role ?? 'fe', lvl = s.lvl ?? 'mid', fileName = s.fileName || '';
+    const roles = [['fe', 'Frontend Engineer'], ['pm', 'Product Manager'], ['ds', 'Data Scientist'], ['be', 'Backend Engineer'], ['ux', 'UX Designer']]
+      .map((r) => ({ label: r[1], on: role === r[0] ? 'on' : '', pick: () => this.setState({ role: r[0] }) }));
+    const levels = [['junior', 'Junior'], ['mid', 'Mid-Level'], ['senior', 'Senior']]
+      .map((l) => ({ label: l[1], on: lvl === l[0] ? 'on' : '', pick: () => this.setState({ lvl: l[0] }) }));
+    const setFile = (f) => { if (f && f.name) this.setState({ fileName: f.name }); };
+    return {
+      roles, levels,
+      fileTitle: fileName || 'Drop your resume here',
+      fileSub: fileName ? 'Ready. Click to replace.' : 'or click to browse, PDF only',
+      pickFile: (e) => setFile(e && e.target && e.target.files && e.target.files[0]),
+      dragOver: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      dropFile: (e) => { if (e && e.preventDefault) e.preventDefault(); setFile(e && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); },
+    };
+  }
+}
+</script>
+
+
+
+<script>
+(function () {
+  var K = 'rmi_user', D = document, file = null, busy = false;
+  var user = localStorage.getItem(K);
+  if (!user) { location.replace('/login'); return; }
+
+  /* header link becomes "Signed in as ... · Log out" */
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('header a:last-child');
+    if (a) { localStorage.removeItem(K); }
+  });
+  /* re-apply for a few seconds: the page runtime swaps the DOM in after load */
+  var want = 'Signed in as ' + user + ' · Log out', tries = 0, iv = setInterval(function () {
+    var a = D.querySelector('header a:last-child'); if (a && a.textContent !== want) a.textContent = want;
+    if (++tries > 30) clearInterval(iv);
+  }, 200);
+
+  D.addEventListener('change', function (e) { if (e.target.id === 'resume-in') file = e.target.files[0] || null; });
+  D.addEventListener('drop', function (e) {
+    if (e.target.closest && e.target.closest('label[for="resume-in"]')) file = (e.dataTransfer.files || [])[0] || null;
+  });
+
+  function status(btn, msg) {
+    var p = D.getElementById('rmi-status');
+    if (!p) { p = D.createElement('p'); p.id = 'rmi-status'; p.setAttribute('role', 'status'); p.style.cssText = 'margin:14px 0 0;font-size:14px;color:#B4472A'; btn.insertAdjacentElement('afterend', p); }
+    p.textContent = msg;
+  }
+  var pick = function (g) { var c = D.querySelector('[aria-labelledby="' + g + '"] .chip.on'); return c ? c.textContent.trim() : ''; };
+
+  D.addEventListener('click', async function (e) {
+    var btn = e.target.closest && e.target.closest('main button.btn'); if (!btn || busy) return;
+    if (!file) return status(btn, 'Please choose your resume (PDF) first.');
+    busy = true; btn.disabled = true; var label = btn.innerHTML; btn.textContent = 'Analysing your resume… 10–15 s'; status(btn, '');
+    var fd = new FormData(); fd.append('file', file); fd.append('role', pick('role-l')); fd.append('seniority', pick('lvl-l'));
+    try {
+      var res = await fetch('/resume/upload', { method: 'POST', body: fd });
+      var data = (res.headers.get('content-type') || '').includes('application/json') ? await res.json() : {};
+      if (!res.ok) throw new Error(data.detail || 'Upload failed');
+      location.href = '/interview/' + data.interview_id;
+    } catch (err) {
+      busy = false; btn.disabled = false; btn.innerHTML = label; status(btn, err.message);
+    }
+  });
+})();
+</script>
+</body></html>

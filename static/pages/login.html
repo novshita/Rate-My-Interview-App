@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Log in</title>
+<script src="/static/landing/react.js"></script><script src="/static/landing/react-dom.js"></script><script src="/static/landing/runtime.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="900"></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZ2IHTWEBlwu8Q.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/static/landing/dmsans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/landing/instrument-serif-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3EFE6;color:#1B1D22;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6A675F}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#3A4BFF;border:1px solid #3A4BFF;color:#F3EFE6;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1B1D22;border-color:#1B1D22}
+.field{width:100%;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(27,29,34,.2);background:rgba(27,29,34,.04);font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #3A4BFF;outline-offset:2px}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:900px;display:flex;flex-direction:column;background:radial-gradient(circle at 85% -10%,rgba(58,75,255,.2),rgba(58,75,255,0) 55%),#F3EFE6" data-canvas-width="1440" data-canvas-height="900" data-document-role="page" data-label="Log in">
+  <header style="position:relative;padding:22px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:16px">
+    <a href="/" style="color:#1B1D22;text-decoration:none;font-weight:600;letter-spacing:-.01em">Rate My Interview</a>
+    <a href="/" style="color:#6A675F;text-decoration:none;font-size:14px;padding:12px 4px">Back to home</a>
+  </header>
+  <main style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:24px clamp(20px,5vw,72px) 96px">
+    <div style="width:min(460px,100%)">
+      <div class="crumb">Rate My Interview / Log in</div>
+      <h1 style="margin:16px 0 0;font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.035em;font-weight:500">Welcome <span class="serif">back.</span></h1>
+      <p style="margin:16px 0 0;font-size:17px;line-height:1.5;color:#6A675F">Log in to pick a role, set your level and upload your resume.</p>
+      <form style="margin-top:32px;display:grid;gap:16px;padding:24px;border-radius:20px;border:1px solid rgba(27,29,34,.14);background:rgba(27,29,34,.04)">
+        <div><label for="em" class="crumb" style="display:block;margin-bottom:8px">Email</label><input id="em" class="field" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div><label for="pw" class="crumb" style="display:block;margin-bottom:8px">Password</label><input id="pw" class="field" type="password" required autocomplete="current-password" placeholder="Your password"></div>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+      <p style="margin:20px 0 0;font-size:14px;color:#6A675F">No account yet? <a id="demo-guest" href="/setup" style="color:#3A4BFF">Try the demo</a> instead.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+
+<script>
+(function () {
+  var K = 'rmi_user';
+  function go(email) { localStorage.setItem(K, email); location.href = '/setup'; }
+  /* shortcut: demo sign-in only. Any valid email + password passes; nothing is checked or stored server-side. Replace with real auth before exposing the app. */
+  document.addEventListener('submit', function (e) {
+    var em = document.getElementById('em'), pw = document.getElementById('pw');
+    if (!em || !pw || !e.target.contains(em)) return;
+    e.preventDefault(); go(em.value.trim());
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#demo-guest'); if (!a) return;
+    e.preventDefault(); go('guest@demo');
+  });
+})();
+</script>
+</body></html>

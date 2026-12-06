@@ -120,7 +120,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
     <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(27,29,34,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(27,29,34,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)"></div>
     <div aria-hidden="true" style="position:absolute;top:-220px;right:-160px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(58,75,255,.22),rgba(58,75,255,0) 66%)"></div>
     <canvas id="hero-cv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
-    <div id="hlab" aria-hidden="true" style="position:absolute;left:74%;top:760px;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--accent);pointer-events:none"><span style="grid-area:1/1">Your resume, as a page</span><span style="grid-area:1/1;opacity:0">Eight questions, one per line</span><span style="grid-area:1/1;opacity:0">Your score, out of 10</span></div>
+    <div id="hlab" aria-hidden="true" style="position:absolute;left:74%;top:760px;transform:translateX(-50%);display:grid;justify-items:center;white-space:nowrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--accent);pointer-events:none"><span style="grid-area:1/1">A conversation, not a form</span><span style="grid-area:1/1;opacity:0">It asks the question</span><span style="grid-area:1/1;opacity:0">You answer, it scores</span></div>
 
     <div style="position:relative;max-width:1280px;margin:0 auto;padding:120px clamp(20px,5vw,72px) 0">
       <div style="max-width:min(760px,100%)">
@@ -132,7 +132,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
           <div class="crumb">Try it out</div>
           <p style="margin:10px 0 0;font-size:17px;line-height:1.45">Pick a role, set your level and upload your resume to start a session.</p>
           <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
-            <a id="demo-link" class="btn" href="/start" style="background:var(--accent);border-color:var(--accent)">Try the demo
+            <a id="demo-link" class="btn" href="/login" style="background:var(--accent);border-color:var(--accent)">Try the demo
               <svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </a>
           </div>
@@ -144,9 +144,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
       <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between">
         <div class="crumb">Scroll — the cloud becomes your scorecard</div>
         <div class="crumb" style="display:flex;gap:20px;flex-wrap:wrap">
-          <span id="ph0" style="opacity:.35">Page outline</span>
-          <span id="ph1" style="opacity:.35">Eight questions</span>
-          <span id="ph2" style="opacity:.35">Score ring</span>
+          <span id="ph0" style="opacity:.35">Conversation</span>
+          <span id="ph1" style="opacity:.35">Question</span>
+          <span id="ph2" style="opacity:.35">Answer</span>
         </div>
       </div>
     </div>
@@ -569,32 +569,50 @@ class Component extends DCLogic {
       const N = mobile() ? 900 : 2500;
       const m = mobile();
       const cx = m ? hero.w * 0.5 : hero.w * 0.74, cy = m ? hero.h * 0.7 : hero.h * 0.52;
-      const sc = m ? Math.min(hero.w * 0.6 / 300, hero.h * 0.26 / 420) : Math.min(hero.w * 0.28 / 300, hero.h * 0.6 / 420);
+      const sc = m ? Math.min(hero.w * 0.9 / 464, hero.h * 0.26 / 210) : Math.min(hero.w * 0.4 / 464, hero.h * 0.5 / 210);
       seed = 7;
       const P = [];
       hero.cx = cx; hero.cy = cy; hero.sc = sc;
-      const n0 = Math.floor(N * 0.42), n1 = Math.floor(N * 0.33);
-      const pl = [[-150, -210], [110, -210], [150, -170], [150, 210], [-150, 210], [-150, -210], [110, -210], [110, -170], [150, -170]];
-      const segs = []; let tot = 0;
-      for (let k = 0; k < pl.length - 1; k++) { const l = Math.hypot(pl[k + 1][0] - pl[k][0], pl[k + 1][1] - pl[k][1]); segs.push([k, l]); tot += l; }
-      const lens = [220, 200, 225, 190, 215, 205, 185, 210];
+      /* shape space = reference-artwork pixels; f() centres and scales them */
+      const f = (px, py) => [(px - 455) * 0.52, (py - 340) * 0.52];
+      const arc = (c0, c1, r, steps) => { const o = []; for (let s = 0; s <= steps; s++) { const a = c0 + (c1 - c0) * s / steps; o.push([r.x + Math.cos(a) * r.r, r.y + Math.sin(a) * r.r]); } return o; };
+      const H = Math.PI / 2;
+      /* speech bubble outline, clockwise; tail = [[x,y]...] inserted along the bottom edge (right to left) */
+      const bubble = (x0, y0, x1, y1, r, tail) => [].concat(
+        [[x0 + r, y0]], arc(-H, 0, { x: x1 - r, y: y0 + r, r }, 8), arc(0, H, { x: x1 - r, y: y1 - r, r }, 8),
+        tail, arc(H, 2 * H, { x: x0 + r, y: y1 - r, r }, 8), arc(2 * H, 3 * H, { x: x0 + r, y: y0 + r, r }, 8), [[x0 + r, y0]]);
+      const bubA = bubble(190, 155, 570, 430, 55, [[350, 430], [262, 498], [262, 430]]);
+      const bubB = bubble(470, 240, 775, 470, 50, [[720, 470], [718, 532], [640, 470]]);
+      const inA = (p) => p[0] > 186 && p[0] < 574 && p[1] > 151 && p[1] < 434;
+      hero.polys = [bubB.map((p) => f(p[0], p[1])), bubA.map((p) => f(p[0], p[1]))];
+      const path = (poly, skip) => { const s = []; let tot = 0; for (let k = 0; k < poly.length - 1; k++) { const l = Math.hypot(poly[k + 1][0] - poly[k][0], poly[k + 1][1] - poly[k][1]); if (l > 0 && !(skip && skip(poly[k]) && skip(poly[k + 1]))) { s.push([k, l]); tot += l; } } return { s, tot, poly }; };
+      const onPath = (pa) => { let u = rnd() * pa.tot, k = 0; while (k < pa.s.length - 1 && u > pa.s[k][1]) { u -= pa.s[k][1]; k++; } const seg = pa.s[k], A = pa.poly[seg[0]], B = pa.poly[seg[0] + 1], f2 = u / seg[1]; return [A[0] + (B[0] - A[0]) * f2, A[1] + (B[1] - A[1]) * f2]; };
+      const pA = path(bubA), pB = path(bubB, inA);
+      const bez = (a, b, c, u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * b[0] + u * u * c[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * b[1] + u * u * c[1]];
+      const n0 = Math.floor(N * 0.36), n1 = Math.floor(N * 0.38);
       for (let i = 0; i < N; i++) {
         const g = i < n0 ? 0 : i < n0 + n1 ? 1 : 2;
-        let x = 0, y = 0;
+        let q = [0, 0], big = 0;
         if (g === 0) {
-          let u = rnd() * tot, k = 0; while (k < segs.length - 1 && u > segs[k][1]) { u -= segs[k][1]; k++; }
-          const f2 = u / segs[k][1], A = pl[k], B = pl[k + 1];
-          x = A[0] + (B[0] - A[0]) * f2; y = A[1] + (B[1] - A[1]) * f2;
+          q = rnd() < 0.58 ? onPath(pA) : onPath(pB); q = [q[0] + (rnd() - 0.5) * 5, q[1] + (rnd() - 0.5) * 5];
         } else if (g === 1) {
-          const line = Math.floor(rnd() * 8); y = -50 + line * 32;
-          if (rnd() < 0.2) { x = -122 + (rnd() - 0.5) * 6; y += (rnd() - 0.5) * 6; } else { x = -95 + rnd() * lens[line]; }
+          /* the question mark: thick hook, short stem, dot */
+          big = 1; const w = (rnd() - 0.5) * 30, k = rnd();
+          if (k < 0.6) { const a = (172 + rnd() * 258) * Math.PI / 180, rr = 42 + w; q = [390 + Math.cos(a) * rr, 258 + Math.sin(a) * rr]; }
+          else if (k < 0.8) { const u = rnd(); q = [404 - 14 * u + w, 297 + 28 * u + (rnd() - 0.5) * 3]; }
+          else { const a = rnd() * 6.283, rr = Math.sqrt(rnd()) * 16; q = [390 + Math.cos(a) * rr, 362 + Math.sin(a) * rr]; }
         } else if (rnd() < 0.7) {
-          const a2 = -Math.PI / 2 + rnd() * Math.PI * 1.56; x = 60 + Math.cos(a2) * 38; y = -135 + Math.sin(a2) * 38;
-        } else if (rnd() < 0.6) { x = -120 + rnd() * 110; y = -150; } else { x = -120 + rnd() * 75; y = -128; }
-        P.push({ bx: rnd() * hero.w, by: rnd() * hero.h, amp: 14 + rnd() * 40, sp: 0.2 + rnd() * 0.4, ph: rnd() * 6.28, sz: 1.2 + rnd() * 1.3,
-          tx: cx + x * sc + (rnd() - 0.5) * 1.2, ty: cy + y * sc + (rnd() - 0.5) * 1.2, g });
+          /* three reply lines inside the second bubble */
+          const ln = Math.floor(rnd() * 3); q = [590 + rnd() * [132, 120, 100][ln], 317 + ln * 36 + (rnd() - 0.5) * 3];
+        } else if (rnd() < 0.5) { q = bez([165, 325], [20, 420], [215, 497], rnd()); q = [q[0] + (rnd() - 0.5) * 6, q[1] + (rnd() - 0.5) * 6]; }
+        else { q = bez([803, 318], [920, 230], [790, 140], rnd()); q = [q[0] + (rnd() - 0.5) * 6, q[1] + (rnd() - 0.5) * 6]; }
+        const s2 = f(q[0], q[1]);
+        /* resting cloud: soft gaussian blob around the shape, ~10% wider stragglers */
+        const gs = () => (rnd() + rnd() + rnd() - 1.5) * 1.15, wide = rnd() < 0.1 ? 2 : 1;
+        P.push({ bx: clamp(cx + gs() * hero.w * (m ? 0.3 : 0.17) * wide, 0, hero.w), by: clamp(cy + gs() * hero.h * (m ? 0.16 : 0.24) * wide, 0, hero.h), amp: 14 + rnd() * 40, sp: 0.2 + rnd() * 0.4, ph: rnd() * 6.28, sz: (big ? 1.8 : 1.2) + rnd() * 1.3,
+          tx: cx + s2[0] * sc, ty: cy + s2[1] * sc, g });
       }
-      const hl = el('hlab'); if (hl) { hl.style.left = cx + 'px'; hl.style.top = (cy + 226 * sc) + 'px'; }
+      const hl = el('hlab'); if (hl) { hl.style.left = cx + 'px'; hl.style.top = (cy + 125 * sc) + 'px'; }
       hero.P = P;
     };
 
@@ -634,7 +652,37 @@ class Component extends DCLogic {
       const pa = ss(p / 0.35) * 0.08;
       if (pa > 0.002 && hero.sc) {
         const X = hero.cx, Y = hero.cy, K = hero.sc; c.globalAlpha = pa; c.fillStyle = '#1B1D22';
-        c.beginPath(); c.moveTo(X - 150 * K, Y - 210 * K); c.lineTo(X + 110 * K, Y - 210 * K); c.lineTo(X + 150 * K, Y - 170 * K); c.lineTo(X + 150 * K, Y + 210 * K); c.lineTo(X - 150 * K, Y + 210 * K); c.closePath(); c.fill();
+        c.beginPath(); (hero.polys || []).forEach((pl) => { pl.forEach((p, n) => { n ? c.lineTo(X + p[0] * K, Y + p[1] * K) : c.moveTo(X + p[0] * K, Y + p[1] * K); }); c.closePath(); }); c.fill();
+      }
+      c.globalAlpha = 1;
+    };
+    /* ---------- hand-off: hero particles loosen, fall and settle into the story window ---------- */
+    const xfer = { cv: D.createElement('canvas'), w: 0, h: 0, map: null, mapN: -1 };
+    xfer.cv.setAttribute('aria-hidden', 'true');
+    xfer.cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35';
+    D.body.appendChild(xfer.cv); xfer.ctx = xfer.cv.getContext('2d');
+    const clearXfer = () => { if (xfer.w) xfer.ctx.clearRect(0, 0, xfer.w, xfer.h); };
+    const drawXfer = (xp, sp) => {
+      const dpr = Math.min(W.devicePixelRatio || 1, 1.5), vw = W.innerWidth, vh = W.innerHeight;
+      if (xfer.w !== vw || xfer.h !== vh) { xfer.w = vw; xfer.h = vh; xfer.cv.width = vw * dpr; xfer.cv.height = vh * dpr; xfer.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      const c = xfer.ctx; c.clearRect(0, 0, vw, vh);
+      const SP = story.P, n = SP.length, P = hero.P;
+      if (xp <= 0 || sp > 0.4 || !n || !P.length) return;
+      if (xfer.mapN !== n || !xfer.map || xfer.map.length !== P.length) {
+        const perm = []; for (let j = 0; j < n; j++) perm.push(j);
+        seed = 23; for (let j = n - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); const x = perm[j]; perm[j] = perm[k]; perm[k] = x; }
+        xfer.map = P.map((_, i) => perm[i % n]); xfer.mapN = n;
+      }
+      const rc = story.cv.getBoundingClientRect(); const Q = clamp(xp / 1000, 0, 1);
+      const fade = 1 - ss((sp - 0.03) / 0.3); if (fade <= 0.003) return;
+      c.fillStyle = col;
+      for (let i = 0; i < P.length; i++) {
+        const q = P[i], T = SP[xfer.map[i]];
+        const s = ss((Q - (q.ph / 6.283) * 0.45) / 0.55), k = Math.sin(s * Math.PI) * drift;
+        const ex = rc.left + T.tx, ey = rc.top + T.ty;
+        c.globalAlpha = 0.8 * fade * (i >= n ? 1 - s * s : 1);
+        c.fillRect(q.tx + (ex - q.tx) * s + Math.sin(t * q.sp + q.ph) * q.amp * k * 0.5,
+          q.ty + (ey - q.ty) * s + Math.cos(t * q.sp * 0.8 + q.ph) * q.amp * k * 0.5 + k * 40, q.sz, q.sz);
       }
       c.globalAlpha = 1;
     };
@@ -665,7 +713,7 @@ class Component extends DCLogic {
 
       const hw = el('top'); const hr = hw.getBoundingClientRect();
       const hp = clamp(-hr.top / 1080, 0, 1);
-      drawHero(hp);
+      if (hr.top > -1080) drawHero(hp); else hero.ctx.clearRect(0, 0, hero.w, hero.h);
       const hph = hp < 0.3 ? 0 : hp < 0.58 ? 1 : 2; const hl = el('hlab');
       if (hl) for (let i = 0; i < 3; i++) hl.children[i].style.opacity = i === hph ? 1 : 0;
       for (let i = 0; i < 3; i++) { const e = el('ph' + i); if (e) e.style.opacity = hp > [0.02, 0.3, 0.58][i] ? 1 : 0.35; }
@@ -673,6 +721,7 @@ class Component extends DCLogic {
       const sw = el('story'); const sr = sw.getBoundingClientRect();
       const sp = clamp(-sr.top / (sw.offsetHeight - 860), 0, 1);
       drawStory(sp);
+      drawXfer(-hr.top - 1080, sp);
       const u = ss(sp / 0.25);
       const win = el('win');
       if (win) { win.style.transform = 'perspective(1400px) rotateX(' + (28 * (1 - u)).toFixed(2) + 'deg) rotateY(' + (-18 * (1 - u)).toFixed(2) + 'deg)'; win.style.opacity = (0.4 + 0.6 * u).toFixed(3); }
@@ -738,4 +787,54 @@ class Component extends DCLogic {
 </script>
 
 
+
+<style>
+#live{position:absolute;left:0;right:0;top:690px;pointer-events:none;z-index:2}
+#live .in{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+#live .box{max-width:620px;padding:18px 22px;border:1px solid rgba(27,29,34,.12);border-radius:20px;background:rgba(243,239,230,.8);backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .9s .5s cubic-bezier(.2,.7,.2,1),transform .9s .5s cubic-bezier(.2,.7,.2,1)}
+#live.on .box{opacity:1;transform:none}
+#live .top{display:flex;align-items:center;gap:8px}
+#live .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:lv 1.4s ease-in-out infinite}
+@keyframes lv{50%{opacity:.25;transform:scale(.7)}}
+body.motion-paused #live .dot{animation:none}
+#live .q{margin:12px 0 0;font-size:16px;font-weight:500;line-height:1.35;min-height:22px}
+#live .a{margin:8px 0 0;font-size:20px;line-height:1.25;color:#6A675F;min-height:50px}
+#live .fb{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:30px;opacity:0;transition:opacity .5s}
+#live .fb.show{opacity:1}
+#live .sc{font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#F3EFE6;white-space:nowrap}
+#live .tip{font-size:13px;color:#6A675F}
+@media (max-width:900px),(max-height:880px){#live{display:none}}
+</style>
+<script>
+(function(){
+  var D=document,S=[
+    ["Tell me about a time you cut page load time.","I split the bundle and lazy-loaded the dashboard, so first paint dropped from 4s to 1.6s.","8.5","Specific and measured. Name how you tracked it."],
+    ["How do you handle disagreement in a team?","I try to listen first, then bring data to the discussion, and we agree on one next step.","7.0","Good approach. Add one real example."],
+    ["Why do you want this role?","I like building tools people use daily, and your product is exactly that kind of work.","6.0","Too general. Connect it to the company's problem."]
+  ];
+  function mount(){
+    var host=D.getElementById('hero-stick'); if(!host) return setTimeout(mount,150);
+    var w=D.createElement('div'); w.id='live'; w.setAttribute('aria-hidden','true');
+    w.innerHTML='<div class="in"><div class="box"><div class="top"><span class="dot"></span><span class="crumb">Sample session · live</span></div><p class="q"></p><p class="a serif"></p><div class="fb"><span class="sc"></span><span class="tip"></span></div></div></div>';
+    host.appendChild(w);
+    var q=w.querySelector('.q'),a=w.querySelector('.a'),fb=w.querySelector('.fb'),sc=w.querySelector('.sc'),tip=w.querySelector('.tip');
+    var paused=function(){return D.body.classList.contains('motion-paused')||matchMedia('(prefers-reduced-motion: reduce)').matches};
+    var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+    function type(el,txt,ms){ if(paused()){el.textContent=txt;return Promise.resolve()}
+      el.textContent=''; var i=0; return new Promise(function(res){(function n(){ if(paused()){el.textContent=txt;return res()} el.textContent=txt.slice(0,++i); i<txt.length?setTimeout(n,ms):res()})()})}
+    function count(to){ if(paused()){sc.textContent=to+' / 10';return Promise.resolve()}
+      var v=0,end=parseFloat(to); return new Promise(function(res){(function n(){v=Math.min(end,v+.5);sc.textContent=v.toFixed(1)+' / 10';v<end?setTimeout(n,45):res()})()})}
+    (async function loop(){
+      setTimeout(function(){w.classList.add('on')},300);
+      for(var k=0;;k=(k+1)%S.length){
+        var s=S[k]; fb.classList.remove('show'); q.textContent=''; a.textContent='';
+        await sleep(900); await type(q,s[0],22); await sleep(500); await type(a,s[1],26);
+        await sleep(400); sc.textContent='0.0 / 10'; tip.textContent=s[3]; fb.classList.add('show'); await count(s[2]);
+        await sleep(paused()?4000:3200);
+      }
+    })();
+  }
+  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
 </body></html>
