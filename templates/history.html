@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — Rate My Interview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #1a0033 100%);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 40px 16px 64px;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    h1 span { color: #ff006e; }
+    .subtitle { color: #b8b8d4; margin-bottom: 32px; }
+    .list { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(20, 10, 40, 0.6);
+      border: 1px solid rgba(255, 0, 110, 0.2);
+      border-radius: 12px; padding: 16px 20px;
+    }
+    .row:hover { border-color: #ff006e; }
+    .role { font-weight: 700; }
+    .meta { font-size: 0.85rem; color: #b8b8d4; margin-top: 4px; }
+    .score { text-align: right; font-weight: 800; font-size: 1.4rem; color: #ff006e; }
+    .score small { display: block; font-size: 0.75rem; font-weight: 500; color: #b8b8d4; }
+    .empty { color: #b8b8d4; text-align: center; }
+    .cta { margin-top: 32px; color: #ff006e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Interview <span>History</span></h1>
+  <p class="subtitle">Your past practice sessions</p>
+
+  <div class="list">
+    {% for i in interviews %}
+    <a class="row" href="{% if i.status == 'completed' %}/results/{{ i.id }}{% else %}/interview/{{ i.id }}{% endif %}">
+      <div>
+        <div class="role">{{ i.role or "Interview" }}{% if i.seniority %} · {{ i.seniority }}{% endif %}</div>
+        <div class="meta">{{ i.created_at.strftime("%d %b %Y, %H:%M") }} · {{ "Completed" if i.status == "completed" else "In progress — resume" }}</div>
+      </div>
+      <div class="score">
+        {% if i.overall_score is not none %}{{ "%.1f"|format(i.overall_score) }}<small>{{ label(i.overall_score) }}</small>{% else %}—{% endif %}
+      </div>
+    </a>
+    {% else %}
+    <p class="empty">No interviews yet.</p>
+    {% endfor %}
+  </div>
+
+  <a class="cta" href="/upload">+ Start a new interview</a>
+</body>
+</html>
