@@ -15,7 +15,7 @@ An AI-powered interview preparation app that analyzes your resume, generates tai
 - AI analysis of skills, experience, strengths, and gaps
 - Auto-generated interview questions based on your resume
 - Real-time answer evaluation with detailed feedback
-- Progress dashboard with scores over time
+- Score ring and per-category breakdown on the results page
 
 ---
 
@@ -26,7 +26,7 @@ An AI-powered interview preparation app that analyzes your resume, generates tai
 | Backend | FastAPI (Python) |
 | Frontend | Jinja2 HTML Templates |
 | Database | SQLite (via SQLAlchemy) |
-| AI | Claude API (Anthropic) |
+| AI | Ollama (local `llama3.2`) |
 | PDF Parsing | pdfplumber |
 | Deployment | Docker + Docker Compose |
 
@@ -43,14 +43,14 @@ ai-interview-assistant/
 │   ├── schemas.py            # Pydantic request/response models
 │   ├── services/
 │   │   ├── resume_parser.py  # PDF text extraction
-│   │   ├── claude_service.py # All Claude API interactions
+│   │   ├── claude_service.py # All Ollama (LLM) interactions
 │   │   └── scoring_service.py# Score aggregation and stats
 │   └── routes/
 │       ├── resume.py         # /upload endpoint
 │       ├── interview.py      # /questions and /answer endpoints
 │       └── feedback.py       # /results endpoint
 ├── templates/
-│   ├── index.html            # Dashboard / home
+│   ├── index.html            # Home (role + seniority picker)
 │   ├── upload.html           # Resume upload page
 │   ├── interview.html        # Q&A session page
 │   └── results.html          # Feedback and scores page
@@ -82,10 +82,10 @@ cd ai-interview-assistant
 cp .env.example .env
 ```
 
-Edit `.env` and add your Anthropic API key:
+The defaults work as-is. Install [Ollama](https://ollama.com) and pull the model:
 
-```
-ANTHROPIC_API_KEY=your_api_key_here
+```bash
+ollama pull llama3.2
 ```
 
 ### 3. Install dependencies
@@ -121,17 +121,17 @@ Upload Resume (PDF)
        ↓
 Extract Text (pdfplumber)
        ↓
-AI Resume Analysis (Claude)
+AI Resume Analysis (Ollama)
   → Skills, Experience, Strengths, Gaps
        ↓
-Generate Interview Questions (Claude)
+Generate Interview Questions (Ollama)
        ↓
 User Answers Questions
        ↓
-AI Evaluates Answers (Claude)
+AI Evaluates Answers (Ollama)
   → Score + Detailed Feedback
        ↓
-Dashboard — Progress & History
+Results — Score & Feedback
 ```
 
 ---
@@ -140,7 +140,7 @@ Dashboard — Progress & History
 
 | Variable | Description |
 |----------|-------------|
-| `ANTHROPIC_API_KEY` | Your Claude API key from console.anthropic.com |
+| `OLLAMA_HOST` | Ollama server URL (default: `http://localhost:11434`) |
 | `DATABASE_URL` | SQLite DB path (default: `sqlite:///./interview.db`) |
 | `UPLOAD_DIR` | Directory for uploaded PDFs (default: `uploads/`) |
 
@@ -150,22 +150,23 @@ Dashboard — Progress & History
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/` | Dashboard / home page |
+| GET | `/` | Home page |
 | GET | `/upload` | Resume upload page |
 | POST | `/resume/upload` | Upload and parse resume |
-| GET | `/interview/questions` | Fetch generated questions |
-| POST | `/interview/answer` | Submit an answer |
-| GET | `/feedback/results` | View scores and feedback |
+| GET | `/interview/{id}/question/{n}` | Fetch question n |
+| POST | `/interview/{id}/answer/{n}` | Submit an answer |
+| POST | `/interview/{id}/finalize` | End interview early |
+| GET | `/results/{id}` | Results page |
 
 ---
 
 ## Roadmap
 
-- [ ] Resume upload and parsing
-- [ ] Claude resume analysis
-- [ ] Interview question generation
-- [ ] Answer evaluation and scoring
-- [ ] Progress dashboard
+- [x] Resume upload and parsing
+- [x] Ollama resume analysis
+- [x] Interview question generation
+- [x] Answer evaluation and scoring
+- [ ] History / progress dashboard
 - [ ] User authentication
 - [ ] Support for multiple resume uploads
 - [ ] Export feedback as PDF
