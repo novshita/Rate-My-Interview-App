@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<title>Set up your interview</title>
+<title>Set up your interview</title><link rel="icon" type="image/svg+xml" href="/static/logo.svg">
 <script src="/static/landing/react.js"></script><script src="/static/landing/react-dom.js"></script><script src="/static/landing/runtime.js"></script>
 <meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="1000"></head>
 <body>
@@ -47,29 +47,29 @@
 </style>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F3EFE6;color:#1B1D22;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#F2EFE7;color:#2B1F28;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input{font-family:inherit;color:inherit}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
-.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6A675F}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:#3A4BFF;border:1px solid #3A4BFF;color:#F3EFE6;font-size:16px;font-weight:500;cursor:pointer}
-.btn:hover{background:#1B1D22;border-color:#1B1D22}
-.chip{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(27,29,34,.2);background:transparent;font-size:15px;cursor:pointer}
-.chip:hover{border-color:#1B1D22}
-.chip.on{background:#1B1D22;color:#F3EFE6;border-color:#1B1D22}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #3A4BFF;outline-offset:2px}
+.crumb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#5E4E57}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:#7A4C60;border:1px solid #7A4C60;color:#FCF5EB;font-size:16px;font-weight:500;cursor:pointer}
+.btn:hover{background:#2B1F28;border-color:#2B1F28}
+.chip{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(43,31,40,.2);background:transparent;font-size:15px;cursor:pointer}
+.chip:hover{border-color:#2B1F28}
+.chip.on{background:#2B1F28;color:#FCF5EB;border-color:#2B1F28}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #7A4C60;outline-offset:2px}
 </style>
 </helmet>
-<div style="position:relative;overflow:hidden;min-height:1000px;background:radial-gradient(circle at 85% -10%,rgba(58,75,255,.2),rgba(58,75,255,0) 55%),#F3EFE6" data-canvas-width="1440" data-canvas-height="1000" data-document-role="page" data-label="Set up interview (after login)">
+<div style="position:relative;overflow:hidden;min-height:1000px;background:#F2EFE7" data-canvas-width="1440" data-canvas-height="1000" data-document-role="page" data-label="Set up interview (after login)">
   <header style="position:relative;padding:22px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:16px">
-    <a href="/" style="color:#1B1D22;text-decoration:none;font-weight:600;letter-spacing:-.01em">Rate My Interview</a>
-    <a href="/" style="color:#6A675F;text-decoration:none;font-size:14px;padding:12px 4px">Signed in · Log out</a>
+    <a href="/" style="display:flex;align-items:center;gap:10px;color:#2B1F28;text-decoration:none;font-weight:600;letter-spacing:-.01em"><img src="/static/logo.svg" alt="" width="30" height="30">Rate My Interview</a>
+    <a href="/" style="color:#5E4E57;text-decoration:none;font-size:14px;padding:12px 4px">Signed in · Log out</a>
   </header>
   <main style="position:relative;max-width:680px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 96px">
     <div class="crumb">Step 1 of 2 · Set up</div>
     <h1 style="margin:16px 0 0;font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.035em;font-weight:500">Set up your <span class="serif">interview.</span></h1>
-    <p style="margin:16px 0 0;font-size:17px;line-height:1.5;color:#6A675F">Pick the role you are aiming for and your level. Your resume shapes the eight questions.</p>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.5;color:#5E4E57">Pick the role you are aiming for and your level. Your resume shapes the eight questions.</p>
 
-    <div style="margin-top:36px;padding:28px;border-radius:20px;border:1px solid rgba(27,29,34,.14);background:rgba(27,29,34,.04)">
+    <div style="margin-top:36px;padding:28px;border-radius:20px;border:1px solid rgba(43,31,40,.14);background:rgba(43,31,40,.04)">
       <div class="crumb" id="role-l">Role</div>
       <div role="group" aria-labelledby="role-l" style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px">
         <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
@@ -85,13 +85,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #3A4B
       </div>
 
       <div class="crumb" style="margin-top:24px">Resume (PDF)</div>
-      <label for="resume-in" sc-camel-on-drag-over="{{ dragOver }}" sc-camel-on-drop="{{ dropFile }}" style="margin-top:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;text-align:center;border:1.5px dashed #3A4BFF;border-radius:16px;cursor:pointer;background:rgba(58,75,255,.06)">
-        <svg width="36" height="42" sc-camel-view-box="0 0 34 40" aria-hidden="true"><path d="M3 2h20l8 8v28H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M23 2v8h8" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M9 22h16M9 28h10" stroke="#3A4BFF" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      <label for="resume-in" sc-camel-on-drag-over="{{ dragOver }}" sc-camel-on-drop="{{ dropFile }}" style="margin-top:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;text-align:center;border:1.5px dashed #7A4C60;border-radius:16px;cursor:pointer;background:rgba(122,76,96,.06)">
+        <svg width="36" height="42" sc-camel-view-box="0 0 34 40" aria-hidden="true"><path d="M3 2h20l8 8v28H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M23 2v8h8" fill="none" stroke="currentColor" stroke-width="1.5"></path><path d="M9 22h16M9 28h10" stroke="#7A4C60" stroke-width="1.5" stroke-linecap="round"></path></svg>
         <span style="font-weight:500;font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis">{{ fileTitle }}</span>
-        <span style="font-size:14px;color:#6A675F">{{ fileSub }}</span>
+        <span style="font-size:14px;color:#5E4E57">{{ fileSub }}</span>
       </label>
       <input id="resume-in" type="file" accept="application/pdf,.pdf" sc-camel-on-change="{{ pickFile }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-      <p style="margin:14px 0 0;font-size:13px;color:#6A675F">Analysis takes 10–15 seconds and runs on your machine.</p>
+      <p style="margin:14px 0 0;font-size:13px;color:#5E4E57">Analysis takes 10–15 seconds and runs on your machine.</p>
 
       <button type="button" class="btn" style="margin-top:22px;width:100%">Start interview
         <svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -169,4 +169,3 @@ class Component extends DCLogic {
   });
 })();
 </script>
-</body></html>
